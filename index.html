@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiviMarket - Catálogo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #050505;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .catalogo {
+            background: linear-gradient(160deg, #1a0a2e 0%, #0d0d0d 50%, #1a0a2e 100%);
+            border: 2px solid #9b30ff;
+            border-radius: 20px;
+            padding: 18px 15px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 0 30px rgba(155, 48, 255, 0.6), 0 0 60px rgba(155, 48, 255, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, transparent, #9b30ff, transparent) 1;
+        }
+
+        .header h1 {
+            color: #c084fc;
+            font-size: 24px;
+            font-weight: 800;
+            text-shadow: 0 0 10px #9b30ff, 0 0 20px #9b30ff;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: #a890c0;
+            font-size: 11px;
+            margin-top: 3px;
+            letter-spacing: 2px;
+        }
+
+        .seccion {
+            margin-bottom: 15px;
+            background: rgba(20, 15, 30, 0.9);
+            border-radius: 15px;
+            padding: 12px;
+            border: 1.5px solid rgba(155, 48, 255, 0.3);
+        }
+
+        .seccion-titulo {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-align: center;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed rgba(155, 48, 255, 0.3);
+            text-shadow: 0 0 10px currentColor;
+        }
+
+        .seccion-titulo.freefire { color: #ff6a3a; }
+        .seccion-titulo.roblox { color: #4dd2ff; }
+        .seccion-titulo.tiktok { color: #ff4d7a; }
+        .seccion-titulo.bloodstrike { color: #ff4d4d; }
+        .seccion-titulo.tarjetas { color: #ffd84a; }
+
+        .badge-descuento {
+            display: inline-block;
+            background: #ff4500;
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            animation: pulso 1.5s infinite;
+            font-weight: 700;
+        }
+
+        @keyframes pulso {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .paquetes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .paquete {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            background: rgba(155, 48, 255, 0.08);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            border: 1.5px solid rgba(155, 48, 255, 0.2);
+            min-height: 55px;
+        }
+
+        .paquete:hover {
+            background: rgba(155, 48, 255, 0.2);
+            border-color: #9b30ff;
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(155, 48, 255, 0.5);
+        }
+
+        .paquete:active {
+            transform: scale(0.97);
+        }
+
+        .paquete .nombre {
+            color: #d0c0e0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .paquete .precio {
+            color: #ffd84a;
+            font-size: 14px;
+            font-weight: 800;
+            text-shadow: 0 0 5px rgba(255, 216, 74, 0.4);
+        }
+
+        .paquete .precio tachado {
+            text-decoration: line-through;
+            color: #7a6a8a;
+            font-size: 11px;
+            margin-right: 5px;
+            font-weight: 400;
+            text-shadow: none;
+        }
+
+        .paquete.tarjeta {
+            border-left: 3px solid #ffd84a;
+        }
+
+        .btn-consultar {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #9b30ff, #7a1fcc);
+            color: #fff;
+            font-weight: 800;
+            font-size: 15px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 20px rgba(155, 48, 255, 0.4);
+            margin-top: 8px;
+            min-height: 55px;
+        }
+
+        .btn-consultar:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 40px rgba(155, 48, 255, 0.8);
+        }
+
+        .btn-consultar:active {
+            transform: scale(0.97);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 2px solid;
+            border-image: linear-gradient(90deg, transparent, #9b30ff, transparent) 1;
+        }
+
+        .footer .contacto {
+            color: #c084fc;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 0 0 12px rgba(192, 132, 252, 0.6);
+        }
+
+        .footer .frase {
+            color: #7a6a8a;
+            font-size: 10px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="catalogo">
+
+        <div class="header">
+            <h1>💜 DIVIMARKET 💜</h1>
+            <p>RECARGAS • RÁPIDAS • SEGURAS</p>
+        </div>
+
+        <!-- FREE FIRE -->
+        <div class="seccion">
+            <div class="seccion-titulo freefire">🔥 FREE FIRE</div>
+
+            <div id="badgeDescuento" class="badge-descuento">🔥 DESCUENTO POR HOY</div>
+
+            <div class="paquetes-grid">
+                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '110 Diamantes', '770')">
+                    <span class="nombre">💎 110</span>
+                    <span class="precio"><tachado id="ff110">810</tachado><span id="ff110v">770</span></span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '341 Diamantes', '2300')">
+                    <span class="nombre">💎 341</span>
+                    <span class="precio"><tachado id="ff341">2480</tachado><span id="ff341v">2300</span></span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '572 Diamantes', '3700')">
+                    <span class="nombre">💎 572</span>
+                    <span class="precio"><tachado id="ff572">3980</tachado><span id="ff572v">3700</span></span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '1.166 Diamantes', '6850')">
+                    <span class="nombre">💎 1.166</span>
+                    <span class="precio"><tachado id="ff1166">7080</tachado><span id="ff1166v">6850</span></span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '2.398 Diamantes', '13300')">
+                    <span class="nombre">💎 2.398</span>
+                    <span class="precio"><tachado id="ff2398">13600</tachado><span id="ff2398v">13300</span></span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '6.160 Diamantes', '33560')">
+                    <span class="nombre">💎 6.160</span>
+                    <span class="precio"><tachado id="ff6160">34290</tachado><span id="ff6160v">33560</span></span>
+                </div>
+            </div>
+
+            <div style="margin-top:12px; margin-bottom:6px; color:#ffd84a; font-size:11px; text-align:center;">🎫 TARJETAS Y PASES</div>
+            <div class="paquetes-grid">
+                <div class="paquete tarjeta" onclick="pedirWhatsApp('Free Fire', 'Tarjeta Básica (80💎)', '750')">
+                    <span class="nombre">💳 Básica</span>
+                    <span class="precio">750</span>
+                </div>
+                <div class="paquete tarjeta" onclick="pedirWhatsApp('Free Fire', 'Tarjeta Semanal (340💎)', '2550')">
+                    <span class="nombre">💳 Semanal</span>
+                    <span class="precio">2.550</span>
+                </div>
+                <div class="paquete tarjeta" onclick="pedirWhatsApp('Free Fire', 'Tarjeta Mensual (1.800💎)', '12100')">
+                    <span class="nombre">💳 Mensual</span>
+                    <span class="precio">12.100</span>
+                </div>
+                <div class="paquete tarjeta" onclick="pedirWhatsApp('Free Fire', 'Pase de Nivel (1.270💎)', '3200')">
+                    <span class="nombre">🏅 Pase Nivel</span>
+                    <span class="precio">3.200</span>
+                </div>
+                <div class="paquete tarjeta" onclick="pedirWhatsApp('Free Fire', 'Pase Booyah', '3090')">
+                    <span class="nombre">🛍️ Pase Booyah</span>
+                    <span class="precio">3.090</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROBLOX -->
+        <div class="seccion">
+            <div class="seccion-titulo roblox">🎮 ROBLOX</div>
+            <div class="paquetes-grid">
+                <div class="paquete" onclick="pedirWhatsApp('Roblox', '50 Robux', '722')">
+                    <span class="nombre">🔷 50</span>
+                    <span class="precio">722</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Roblox', '100 Robux', '1234')">
+                    <span class="nombre">🔷 100</span>
+                    <span class="precio">1.234</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Roblox', '200 Robux', '2369')">
+                    <span class="nombre">🔷 200</span>
+                    <span class="precio">2.369</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Roblox', '500 Robux', '5501')">
+                    <span class="nombre">🔷 500</span>
+                    <span class="precio">5.501</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Roblox', '1.000 Robux', '10903')">
+                    <span class="nombre">🔷 1.000</span>
+                    <span class="precio">10.903</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Roblox', '2.000 Robux', '21706')">
+                    <span class="nombre">🔷 2.000</span>
+                    <span class="precio">21.706</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIKTOK -->
+        <div class="seccion">
+            <div class="seccion-titulo tiktok">🎵 TIKTOK</div>
+            <div class="paquetes-grid">
+                <div class="paquete" onclick="pedirWhatsApp('TikTok', '70 Coins', '1080')">
+                    <span class="nombre">🪙 70</span>
+                    <span class="precio">1.080</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('TikTok', '350 Coins', '5000')">
+                    <span class="nombre">🪙 350</span>
+                    <span class="precio">5.000</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('TikTok', '700 Coins', '9900')">
+                    <span class="nombre">🪙 700</span>
+                    <span class="precio">9.900</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('TikTok', '1.400 Coins', '19700')">
+                    <span class="nombre">🪙 1.400</span>
+                    <span class="precio">19.700</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('TikTok', '3.500 Coins', '49100')">
+                    <span class="nombre">🪙 3.500</span>
+                    <span class="precio">49.100</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('TikTok', '7.000 Coins', '98100')">
+                    <span class="nombre">🪙 7.000</span>
+                    <span class="precio">98.100</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOOD STRIKE -->
+        <div class="seccion">
+            <div class="seccion-titulo bloodstrike">🔫 BLOOD STRIKE</div>
+            <div class="paquetes-grid">
+                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '50 Gold', '600')">
+                    <span class="nombre">🔴 50 Gold</span>
+                    <span class="precio">600</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '100 Gold + 5', '1060')">
+                    <span class="nombre">🔴 100+5</span>
+                    <span class="precio">1.060</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '300 Gold + 20', '2550')">
+                    <span class="nombre">🔴 300+20</span>
+                    <span class="precio">2.550</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '500 Gold + 40', '4060')">
+                    <span class="nombre">🔴 500+40</span>
+                    <span class="precio">4.060</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '1.000 Gold + 100', '7900')">
+                    <span class="nombre">🔴 1.000+100</span>
+                    <span class="precio">7.900</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '2.000 Gold + 260', '15290')">
+                    <span class="nombre">🔴 2.000+260</span>
+                    <span class="precio">15.290</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '5.000 Gold + 800', '37300')">
+                    <span class="nombre">🔴 5.000+800</span>
+                    <span class="precio">37.300</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', 'Ultra Skin Lucky Chest', '600')">
+                    <span class="nombre">🎁 Ultra Skin</span>
+                    <span class="precio">600</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', 'Level Up Pass', '2050')">
+                    <span class="nombre">🏅 Level Up</span>
+                    <span class="precio">2.050</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', 'Strike Pass Elite', '3700')">
+                    <span class="nombre">🎫 Pass Elite</span>
+                    <span class="precio">3.700</span>
+                </div>
+                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', 'Strike Pass Premium', '8300')">
+                    <span class="nombre">👑 Pass Premium</span>
+                    <span class="precio">8.300</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUPERCELL -->
+        <div class="seccion">
+            <div class="seccion-titulo" style="color:#c084fc;">⚔️ SUPERCELL</div>
+            <p style="color:#a890c0; font-size:12px; text-align:center; margin-bottom:10px;">
+                Consulta disponibilidad y precios actualizados
+            </p>
+            <button class="btn-consultar" onclick="consultarDisponibilidad('Clash Royale')">
+                ⚔️ Consultar Clash Royale
+            </button>
+            <button class="btn-consultar" onclick="consultarDisponibilidad('Clash of Clans')">
+                🏰 Consultar Clash of Clans
+            </button>
+            <button class="btn-consultar" onclick="consultarDisponibilidad('Brawl Stars')">
+                ⭐ Consultar Brawl Stars
+            </button>
+        </div>
+
+        <div class="footer">
+            <div class="contacto">📞 +58 424 248 8569</div>
+            <div class="frase">✨ DIVIMARKET • GRACIAS POR CONFIAR ✨</div>
+        </div>
+
+    </div>
+
+    <script>
+        const WHATSAPP = '584242488569';
+
+        // ===== PRECIOS NORMALES Y DESCUENTO =====
+        const precios = {
+            ff110: { normal: 810, descuento: 770 },
+            ff341: { normal: 2480, descuento: 2300 },
+            ff572: { normal: 3980, descuento: 3700 },
+            ff1166: { normal: 7080, descuento: 6850 },
+            ff2398: { normal: 13600, descuento: 13300 },
+            ff6160: { normal: 34290, descuento: 33560 }
+        };
+
+        // ===== PEDIR PAQUETE =====
+        function pedirWhatsApp(juego, paquete, precio) {
+            const mensaje = `Hola, quiero este paquete:%0A%0A🎮 Juego: ${juego}%0A💎 Paquete: ${paquete}%0A💰 Precio: ${precio} Bs%0A%0A¿Me mandas los datos del pago?`;
+            window.open(`https://wa.me/${WHATSAPP}?text=${mensaje}`, '_blank');
+        }
+
+        // ===== CONSULTAR DISPONIBILIDAD =====
+        function consultarDisponibilidad(juego) {
+            const mensaje = `Buenas, ¿tienen disponibilidad de ${juego}?`;
+            window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        }
+
+        // ===== VERIFICAR DESCUENTO =====
+        function verificarDescuento() {
+            const ahora = new Date();
+            const hora = ahora.getHours();
+
+            // Si ya pasaron las 12 de la noche, quitar descuento
+            if (hora >= 0 && hora < 6) {
+                document.getElementById('badgeDescuento').style.display = 'none';
+
+                Object.keys(precios).forEach(key => {
+                    const tachado = document.querySelector(`#${key}`);
+                    const valor = document.querySelector(`#${key}v`);
+                    if (tachado) tachado.style.display = 'none';
+                    if (valor) valor.textContent = precios[key].normal.toLocaleString();
+                });
+            }
+        }
+
+        verificarDescuento();
+        setInterval(verificarDescuento, 60000);
+    </script>
+
+</body>
+</html>
