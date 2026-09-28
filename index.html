@@ -76,24 +76,6 @@
         .seccion-titulo.roblox { color: #4dd2ff; }
         .seccion-titulo.tiktok { color: #ff4d7a; }
         .seccion-titulo.bloodstrike { color: #ff4d4d; }
-        .seccion-titulo.tarjetas { color: #ffd84a; }
-
-        .badge-descuento {
-            display: inline-block;
-            background: #ff4500;
-            color: #fff;
-            font-size: 10px;
-            padding: 2px 10px;
-            border-radius: 20px;
-            margin-bottom: 8px;
-            animation: pulso 1.5s infinite;
-            font-weight: 700;
-        }
-
-        @keyframes pulso {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
 
         .paquetes-grid {
             display: grid;
@@ -136,15 +118,6 @@
             font-size: 14px;
             font-weight: 800;
             text-shadow: 0 0 5px rgba(255, 216, 74, 0.4);
-        }
-
-        .paquete .precio tachado {
-            text-decoration: line-through;
-            color: #7a6a8a;
-            font-size: 11px;
-            margin-right: 5px;
-            font-weight: 400;
-            text-shadow: none;
         }
 
         .paquete.tarjeta {
@@ -216,32 +189,30 @@
         <div class="seccion">
             <div class="seccion-titulo freefire">🔥 FREE FIRE</div>
 
-            <div id="badgeDescuento" class="badge-descuento">🔥 DESCUENTO POR HOY</div>
-
             <div class="paquetes-grid">
-                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '110 Diamantes', '770')">
+                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '110 Diamantes', '810')">
                     <span class="nombre">💎 110</span>
-                    <span class="precio"><tachado id="ff110">810</tachado><span id="ff110v">770</span></span>
+                    <span class="precio">810</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '341 Diamantes', '2300')">
+                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '341 Diamantes', '2480')">
                     <span class="nombre">💎 341</span>
-                    <span class="precio"><tachado id="ff341">2480</tachado><span id="ff341v">2300</span></span>
+                    <span class="precio">2.480</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '572 Diamantes', '3700')">
+                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '572 Diamantes', '3980')">
                     <span class="nombre">💎 572</span>
-                    <span class="precio"><tachado id="ff572">3980</tachado><span id="ff572v">3700</span></span>
+                    <span class="precio">3.980</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '1.166 Diamantes', '6850')">
+                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '1.166 Diamantes', '7080')">
                     <span class="nombre">💎 1.166</span>
-                    <span class="precio"><tachado id="ff1166">7080</tachado><span id="ff1166v">6850</span></span>
+                    <span class="precio">7.080</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '2.398 Diamantes', '13300')">
+                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '2.398 Diamantes', '13600')">
                     <span class="nombre">💎 2.398</span>
-                    <span class="precio"><tachado id="ff2398">13600</tachado><span id="ff2398v">13300</span></span>
+                    <span class="precio">13.600</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '6.160 Diamantes', '33560')">
+                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '6.160 Diamantes', '34290')">
                     <span class="nombre">💎 6.160</span>
-                    <span class="precio"><tachado id="ff6160">34290</tachado><span id="ff6160v">33560</span></span>
+                    <span class="precio">34.290</span>
                 </div>
             </div>
 
@@ -410,49 +381,16 @@
     <script>
         const WHATSAPP = '584242488569';
 
-        // ===== PRECIOS NORMALES Y DESCUENTO =====
-        const precios = {
-            ff110: { normal: 810, descuento: 770 },
-            ff341: { normal: 2480, descuento: 2300 },
-            ff572: { normal: 3980, descuento: 3700 },
-            ff1166: { normal: 7080, descuento: 6850 },
-            ff2398: { normal: 13600, descuento: 13300 },
-            ff6160: { normal: 34290, descuento: 33560 }
-        };
-
-        // ===== PEDIR PAQUETE =====
         function pedirWhatsApp(juego, paquete, precio) {
             const mensaje = `Hola, quiero este paquete:%0A%0A🎮 Juego: ${juego}%0A💎 Paquete: ${paquete}%0A💰 Precio: ${precio} Bs%0A%0A¿Me mandas los datos del pago?`;
             window.open(`https://wa.me/${WHATSAPP}?text=${mensaje}`, '_blank');
         }
 
-        // ===== CONSULTAR DISPONIBILIDAD =====
         function consultarDisponibilidad(juego) {
             const mensaje = `Buenas, ¿tienen disponibilidad de ${juego}?`;
             window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`, '_blank');
         }
-
-        // ===== VERIFICAR DESCUENTO =====
-        function verificarDescuento() {
-            const ahora = new Date();
-            const hora = ahora.getHours();
-
-            // Si ya pasaron las 12 de la noche, quitar descuento
-            if (hora >= 0 && hora < 6) {
-                document.getElementById('badgeDescuento').style.display = 'none';
-
-                Object.keys(precios).forEach(key => {
-                    const tachado = document.querySelector(`#${key}`);
-                    const valor = document.querySelector(`#${key}v`);
-                    if (tachado) tachado.style.display = 'none';
-                    if (valor) valor.textContent = precios[key].normal.toLocaleString();
-                });
-            }
-        }
-
-        verificarDescuento();
-        setInterval(verificarDescuento, 60000);
     </script>
 
 </body>
-</html>
+                        </html>
