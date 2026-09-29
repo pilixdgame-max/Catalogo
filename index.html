@@ -53,21 +53,95 @@
             letter-spacing: 2px;
         }
 
-        .seccion {
-            margin-bottom: 15px;
-            background: rgba(20, 15, 30, 0.9);
+        /* ===== INSTRUCCIONES ===== */
+        .instrucciones {
+            background: rgba(155, 48, 255, 0.08);
+            border: 1.5px dashed rgba(155, 48, 255, 0.4);
             border-radius: 15px;
-            padding: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .instrucciones-titulo {
+            color: #c084fc;
+            font-size: 14px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(155, 48, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .instrucciones ol {
+            list-style: none;
+            padding: 0;
+        }
+
+        .instrucciones ol li {
+            color: #d0c0e0;
+            font-size: 12px;
+            padding: 5px 0;
+            line-height: 1.5;
+        }
+
+        .instrucciones ol li strong {
+            color: #ffd84a;
+        }
+
+        /* ===== MENÚ DE JUEGOS ===== */
+        .menu-juegos {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-juego {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 18px;
+            background: rgba(155, 48, 255, 0.08);
             border: 1.5px solid rgba(155, 48, 255, 0.3);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            min-height: 60px;
+        }
+
+        .btn-juego:hover {
+            background: rgba(155, 48, 255, 0.2);
+            border-color: #9b30ff;
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(155, 48, 255, 0.5);
+        }
+
+        .btn-juego .nombre {
+            color: #e0d0f0;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .btn-juego .flecha {
+            color: #c084fc;
+            font-size: 18px;
+        }
+
+        /* ===== SECCIONES ===== */
+        .seccion {
+            display: none;
+        }
+
+        .seccion.mostrar {
+            display: block;
         }
 
         .seccion-titulo {
-            font-size: 15px;
+            font-size: 18px;
             font-weight: 800;
             letter-spacing: 1px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             text-align: center;
-            padding-bottom: 6px;
+            padding-bottom: 8px;
             border-bottom: 1px dashed rgba(155, 48, 255, 0.3);
             text-shadow: 0 0 10px currentColor;
         }
@@ -76,6 +150,25 @@
         .seccion-titulo.roblox { color: #4dd2ff; }
         .seccion-titulo.tiktok { color: #ff4d7a; }
         .seccion-titulo.bloodstrike { color: #ff4d4d; }
+
+        .btn-volver {
+            display: inline-block;
+            padding: 10px 20px;
+            background: rgba(155, 48, 255, 0.15);
+            border: 1.5px solid #9b30ff;
+            border-radius: 30px;
+            color: #c084fc;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .btn-volver:hover {
+            background: #9b30ff;
+            color: #fff;
+        }
 
         .paquetes-grid {
             display: grid;
@@ -103,10 +196,6 @@
             box-shadow: 0 0 20px rgba(155, 48, 255, 0.5);
         }
 
-        .paquete:active {
-            transform: scale(0.97);
-        }
-
         .paquete .nombre {
             color: #d0c0e0;
             font-size: 13px;
@@ -124,32 +213,112 @@
             border-left: 3px solid #ffd84a;
         }
 
-        .btn-consultar {
+        /* ===== PANTALLA DE PAGO ===== */
+        .pantalla-pago {
+            display: none;
+            text-align: center;
+        }
+
+        .pantalla-pago.mostrar {
+            display: block;
+        }
+
+        .pago-titulo {
+            color: #c084fc;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(155, 48, 255, 0.5);
+        }
+
+        .pago-info {
+            background: rgba(20, 15, 30, 0.9);
+            border: 1.5px solid rgba(155, 48, 255, 0.3);
+            border-radius: 15px;
+            padding: 18px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .pago-info .dato {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(155, 48, 255, 0.1);
+            font-size: 14px;
+        }
+
+        .pago-info .dato:last-child {
+            border-bottom: none;
+        }
+
+        .pago-info .dato .label {
+            color: #a890c0;
+            font-weight: 600;
+        }
+
+        .pago-info .dato .valor {
+            color: #e0d0f0;
+            font-weight: 700;
+        }
+
+        .btn-copiar {
             display: block;
             width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, #9b30ff, #7a1fcc);
-            color: #fff;
+            padding: 14px;
+            background: linear-gradient(135deg, #4aff8a, #2a8a4a);
+            color: #0a0a0a;
             font-weight: 800;
             font-size: 15px;
             border: none;
             border-radius: 12px;
             cursor: pointer;
             transition: 0.3s ease;
+            margin-bottom: 10px;
+        }
+
+        .btn-copiar:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 25px rgba(74, 255, 138, 0.5);
+        }
+
+        .input-referencia, .input-id {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(20, 15, 30, 0.9);
+            border: 1.5px solid rgba(155, 48, 255, 0.3);
+            border-radius: 12px;
+            color: #e0d0f0;
+            font-size: 15px;
+            outline: none;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .input-referencia:focus, .input-id:focus {
+            border-color: #9b30ff;
+            box-shadow: 0 0 15px rgba(155, 48, 255, 0.4);
+        }
+
+        .btn-confirmar {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #9b30ff, #7a1fcc);
+            color: #fff;
+            font-weight: 800;
+            font-size: 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 1px;
-            box-shadow: 0 0 20px rgba(155, 48, 255, 0.4);
-            margin-top: 8px;
-            min-height: 55px;
         }
 
-        .btn-consultar:hover {
+        .btn-confirmar:hover {
             transform: scale(1.03);
-            box-shadow: 0 0 40px rgba(155, 48, 255, 0.8);
-        }
-
-        .btn-consultar:active {
-            transform: scale(0.97);
+            box-shadow: 0 0 35px rgba(155, 48, 255, 0.8);
         }
 
         .footer {
@@ -185,32 +354,92 @@
             <p>RECARGAS • RÁPIDAS • SEGURAS</p>
         </div>
 
-        <!-- FREE FIRE -->
-        <div class="seccion">
+        <!-- ===== INSTRUCCIONES ===== -->
+        <div class="instrucciones">
+            <div class="instrucciones-titulo">📌 ¿CÓMO RECARGAR?</div>
+            <ol>
+                <li>1️⃣ Elige tu juego</li>
+                <li>2️⃣ Toca el <strong>paquete</strong> que quieres</li>
+                <li>3️⃣ Copia los datos del <strong>Pago Móvil</strong></li>
+                <li>4️⃣ Paga en tu banco</li>
+                <li>5️⃣ Coloca tu <strong>referencia</strong> (y tu ID si aplica)</li>
+                <li>6️⃣ Toca <strong>"Confirmar Recarga"</strong></li>
+            </ol>
+            <p style="color:#4aff8a; font-size:12px; text-align:center; margin-top:10px; font-weight:700;">
+                ✅ ¡Listo! Te llega tu recarga.
+            </p>
+        </div>
+
+        <!-- ===== MENÚ DE JUEGOS ===== -->
+        <div id="menuJuegos" class="menu-juegos">
+            <div class="btn-juego" onclick="mostrarSeccion('freefire')">
+                <span class="nombre">🔥 FREE FIRE</span>
+                <span class="flecha">➡️</span>
+            </div>
+            <div class="btn-juego" onclick="mostrarSeccion('roblox')">
+                <span class="nombre">🤖 ROBLOX</span>
+                <span class="flecha">➡️</span>
+            </div>
+            <div class="btn-juego" onclick="mostrarSeccion('tiktok')">
+                <span class="nombre">🎵 TIKTOK</span>
+                <span class="flecha">➡️</span>
+            </div>
+            <div class="btn-juego" onclick="mostrarSeccion('bloodstrike')">
+                <span class="nombre">🔫 BLOOD STRIKE</span>
+                <span class="flecha">➡️</span>
+            </div>
+
+            <div style="margin-top:10px; color:#a890c0; font-size:11px; text-align:center;">CONSULTAR DISPONIBILIDAD</div>
+
+            <div class="btn-juego" onclick="consultarDisponibilidad('Clash Royale')">
+                <span class="nombre">⚔️ CLASH ROYALE</span>
+                <span class="flecha">➡️</span>
+            </div>
+            <div class="btn-juego" onclick="consultarDisponibilidad('Clash of Clans')">
+                <span class="nombre">🏰 CLASH OF CLANS</span>
+                <span class="flecha">➡️</span>
+            </div>
+            <div class="btn-juego" onclick="consultarDisponibilidad('Brawl Stars')">
+                <span class="nombre">⭐ BRAWL STARS</span>
+                <span class="flecha">➡️</span>
+            </div>
+            <div class="btn-juego" onclick="consultarDisponibilidad('Call of Duty')">
+                <span class="nombre">🔫 CALL OF DUTY</span>
+                <span class="flecha">➡️</span>
+            </div>
+        </div>
+
+        <!-- ===== SECCIÓN FREE FIRE ===== -->
+        <div id="seccion-freefire" class="seccion">
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver a los juegos</button>
             <div class="seccion-titulo freefire">🔥 FREE FIRE</div>
 
             <div class="paquetes-grid">
-                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '110 Diamantes', '810')">
+                <div class="paquete" onclick="abrirPago('Free Fire', '110 Diamantes', '810')">
                     <span class="nombre">💎 110</span>
                     <span class="precio">810</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '341 Diamantes', '2480')">
+                <div class="paquete" onclick="abrirPago('Free Fire', '220 Diamantes', '1600')">
+                    <span class="nombre">💎 220</span>
+                    <span class="precio">1.600</span>
+                </div>
+                <div class="paquete" onclick="abrirPago('Free Fire', '341 Diamantes', '2480')">
                     <span class="nombre">💎 341</span>
                     <span class="precio">2.480</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '572 Diamantes', '3980')">
+                <div class="paquete" onclick="abrirPago('Free Fire', '572 Diamantes', '3980')">
                     <span class="nombre">💎 572</span>
                     <span class="precio">3.980</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '1.166 Diamantes', '7080')">
+                <div class="paquete" onclick="abrirPago('Free Fire', '1.166 Diamantes', '7080')">
                     <span class="nombre">💎 1.166</span>
                     <span class="precio">7.080</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '2.398 Diamantes', '13600')">
+                <div class="paquete" onclick="abrirPago('Free Fire', '2.398 Diamantes', '13600')">
                     <span class="nombre">💎 2.398</span>
                     <span class="precio">13.600</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Free Fire', '6.160 Diamantes', '34290')">
+                <div class="paquete" onclick="abrirPago('Free Fire', '6.160 Diamantes', '34290')">
                     <span class="nombre">💎 6.160</span>
                     <span class="precio">34.290</span>
                 </div>
@@ -218,157 +447,180 @@
 
             <div style="margin-top:12px; margin-bottom:6px; color:#ffd84a; font-size:11px; text-align:center;">🎫 TARJETAS Y PASES</div>
             <div class="paquetes-grid">
-                <div class="paquete tarjeta" onclick="pedirWhatsApp('Free Fire', 'Tarjeta Básica (80💎)', '750')">
+                <div class="paquete tarjeta" onclick="abrirPago('Free Fire', 'Tarjeta Básica (80💎)', '750')">
                     <span class="nombre">💳 Básica</span>
                     <span class="precio">750</span>
                 </div>
-                <div class="paquete tarjeta" onclick="pedirWhatsApp('Free Fire', 'Tarjeta Semanal (340💎)', '2550')">
+                <div class="paquete tarjeta" onclick="abrirPago('Free Fire', 'Tarjeta Semanal (340💎)', '2550')">
                     <span class="nombre">💳 Semanal</span>
                     <span class="precio">2.550</span>
                 </div>
-                <div class="paquete tarjeta" onclick="pedirWhatsApp('Free Fire', 'Tarjeta Mensual (1.800💎)', '12100')">
+                <div class="paquete tarjeta" onclick="abrirPago('Free Fire', 'Tarjeta Mensual (1.800💎)', '12100')">
                     <span class="nombre">💳 Mensual</span>
                     <span class="precio">12.100</span>
                 </div>
-                <div class="paquete tarjeta" onclick="pedirWhatsApp('Free Fire', 'Pase de Nivel (1.270💎)', '3200')">
+                <div class="paquete tarjeta" onclick="abrirPago('Free Fire', 'Pase de Nivel (1.270💎)', '3200')">
                     <span class="nombre">🏅 Pase Nivel</span>
                     <span class="precio">3.200</span>
                 </div>
-                <div class="paquete tarjeta" onclick="pedirWhatsApp('Free Fire', 'Pase Booyah', '3090')">
+                <div class="paquete tarjeta" onclick="abrirPago('Free Fire', 'Pase Booyah', '3090')">
                     <span class="nombre">🛍️ Pase Booyah</span>
                     <span class="precio">3.090</span>
                 </div>
             </div>
         </div>
 
-        <!-- ROBLOX -->
-        <div class="seccion">
-            <div class="seccion-titulo roblox">🎮 ROBLOX</div>
+        <!-- ===== SECCIÓN ROBLOX ===== -->
+        <div id="seccion-roblox" class="seccion">
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver a los juegos</button>
+            <div class="seccion-titulo roblox">🤖 ROBLOX</div>
             <div class="paquetes-grid">
-                <div class="paquete" onclick="pedirWhatsApp('Roblox', '50 Robux', '722')">
+                <div class="paquete" onclick="abrirPago('Roblox', '50 Robux', '722')">
                     <span class="nombre">🔷 50</span>
                     <span class="precio">722</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Roblox', '100 Robux', '1234')">
+                <div class="paquete" onclick="abrirPago('Roblox', '100 Robux', '1234')">
                     <span class="nombre">🔷 100</span>
                     <span class="precio">1.234</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Roblox', '200 Robux', '2369')">
+                <div class="paquete" onclick="abrirPago('Roblox', '200 Robux', '2369')">
                     <span class="nombre">🔷 200</span>
                     <span class="precio">2.369</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Roblox', '500 Robux', '5501')">
+                <div class="paquete" onclick="abrirPago('Roblox', '500 Robux', '5501')">
                     <span class="nombre">🔷 500</span>
                     <span class="precio">5.501</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Roblox', '1.000 Robux', '10903')">
+                <div class="paquete" onclick="abrirPago('Roblox', '1.000 Robux', '10903')">
                     <span class="nombre">🔷 1.000</span>
                     <span class="precio">10.903</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Roblox', '2.000 Robux', '21706')">
+                <div class="paquete" onclick="abrirPago('Roblox', '2.000 Robux', '21706')">
                     <span class="nombre">🔷 2.000</span>
                     <span class="precio">21.706</span>
                 </div>
             </div>
         </div>
 
-        <!-- TIKTOK -->
-        <div class="seccion">
+        <!-- ===== SECCIÓN TIKTOK ===== -->
+        <div id="seccion-tiktok" class="seccion">
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver a los juegos</button>
             <div class="seccion-titulo tiktok">🎵 TIKTOK</div>
             <div class="paquetes-grid">
-                <div class="paquete" onclick="pedirWhatsApp('TikTok', '70 Coins', '1080')">
+                <div class="paquete" onclick="abrirPago('TikTok', '70 Coins', '1080')">
                     <span class="nombre">🪙 70</span>
                     <span class="precio">1.080</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('TikTok', '350 Coins', '5000')">
+                <div class="paquete" onclick="abrirPago('TikTok', '350 Coins', '5000')">
                     <span class="nombre">🪙 350</span>
                     <span class="precio">5.000</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('TikTok', '700 Coins', '9900')">
+                <div class="paquete" onclick="abrirPago('TikTok', '700 Coins', '9900')">
                     <span class="nombre">🪙 700</span>
                     <span class="precio">9.900</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('TikTok', '1.400 Coins', '19700')">
+                <div class="paquete" onclick="abrirPago('TikTok', '1.400 Coins', '19700')">
                     <span class="nombre">🪙 1.400</span>
                     <span class="precio">19.700</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('TikTok', '3.500 Coins', '49100')">
+                <div class="paquete" onclick="abrirPago('TikTok', '3.500 Coins', '49100')">
                     <span class="nombre">🪙 3.500</span>
                     <span class="precio">49.100</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('TikTok', '7.000 Coins', '98100')">
+                <div class="paquete" onclick="abrirPago('TikTok', '7.000 Coins', '98100')">
                     <span class="nombre">🪙 7.000</span>
                     <span class="precio">98.100</span>
                 </div>
             </div>
         </div>
 
-        <!-- BLOOD STRIKE -->
-        <div class="seccion">
+        <!-- ===== SECCIÓN BLOOD STRIKE ===== -->
+        <div id="seccion-bloodstrike" class="seccion">
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver a los juegos</button>
             <div class="seccion-titulo bloodstrike">🔫 BLOOD STRIKE</div>
             <div class="paquetes-grid">
-                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '50 Gold', '600')">
+                <div class="paquete" onclick="abrirPago('Blood Strike', '50 Gold', '600')">
                     <span class="nombre">🔴 50 Gold</span>
                     <span class="precio">600</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '100 Gold + 5', '1060')">
+                <div class="paquete" onclick="abrirPago('Blood Strike', '100 Gold + 5', '1060')">
                     <span class="nombre">🔴 100+5</span>
                     <span class="precio">1.060</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '300 Gold + 20', '2550')">
+                <div class="paquete" onclick="abrirPago('Blood Strike', '300 Gold + 20', '2550')">
                     <span class="nombre">🔴 300+20</span>
                     <span class="precio">2.550</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '500 Gold + 40', '4060')">
-                    <span class="nombre">🔴 500+40</span>
-                    <span class="precio">4.060</span>
+                <div class="paquete" onclick="abrirPago('Blood Strike', '500 Gold + 40', '4060')">
+                    <span class="nombre">🔴 500+40</span><span class="precio">4.060</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '1.000 Gold + 100', '7900')">
+                <div class="paquete" onclick="abrirPago('Blood Strike', '1.000 Gold + 100', '7900')">
                     <span class="nombre">🔴 1.000+100</span>
                     <span class="precio">7.900</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '2.000 Gold + 260', '15290')">
+                <div class="paquete" onclick="abrirPago('Blood Strike', '2.000 Gold + 260', '15290')">
                     <span class="nombre">🔴 2.000+260</span>
                     <span class="precio">15.290</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', '5.000 Gold + 800', '37300')">
+                <div class="paquete" onclick="abrirPago('Blood Strike', '5.000 Gold + 800', '37300')">
                     <span class="nombre">🔴 5.000+800</span>
                     <span class="precio">37.300</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', 'Ultra Skin Lucky Chest', '600')">
+                <div class="paquete" onclick="abrirPago('Blood Strike', 'Ultra Skin Lucky Chest', '600')">
                     <span class="nombre">🎁 Ultra Skin</span>
                     <span class="precio">600</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', 'Level Up Pass', '2050')">
+                <div class="paquete" onclick="abrirPago('Blood Strike', 'Level Up Pass', '2050')">
                     <span class="nombre">🏅 Level Up</span>
                     <span class="precio">2.050</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', 'Strike Pass Elite', '3700')">
+                <div class="paquete" onclick="abrirPago('Blood Strike', 'Strike Pass Elite', '3700')">
                     <span class="nombre">🎫 Pass Elite</span>
                     <span class="precio">3.700</span>
                 </div>
-                <div class="paquete" onclick="pedirWhatsApp('Blood Strike', 'Strike Pass Premium', '8300')">
+                <div class="paquete" onclick="abrirPago('Blood Strike', 'Strike Pass Premium', '8300')">
                     <span class="nombre">👑 Pass Premium</span>
                     <span class="precio">8.300</span>
                 </div>
             </div>
         </div>
 
-        <!-- SUPERCELL -->
-        <div class="seccion">
-            <div class="seccion-titulo" style="color:#c084fc;">⚔️ SUPERCELL</div>
-            <p style="color:#a890c0; font-size:12px; text-align:center; margin-bottom:10px;">
-                Consulta disponibilidad y precios actualizados
-            </p>
-            <button class="btn-consultar" onclick="consultarDisponibilidad('Clash Royale')">
-                ⚔️ Consultar Clash Royale
-            </button>
-            <button class="btn-consultar" onclick="consultarDisponibilidad('Clash of Clans')">
-                🏰 Consultar Clash of Clans
-            </button>
-            <button class="btn-consultar" onclick="consultarDisponibilidad('Brawl Stars')">
-                ⭐ Consultar Brawl Stars
-            </button>
+        <!-- ===== PANTALLA DE PAGO ===== -->
+        <div id="pantallaPago" class="pantalla-pago">
+            <div class="pago-titulo">💳 PAGO MÓVIL</div>
+
+            <div class="pago-info">
+                <div class="dato">
+                    <span class="label">🏦 Banco:</span>
+                    <span class="valor">Venezuela</span>
+                </div>
+                <div class="dato">
+                    <span class="label">🆔 Cédula:</span>
+                    <span class="valor">V-11.692.586</span>
+                </div>
+                <div class="dato">
+                    <span class="label">📞 Teléfono:</span>
+                    <span class="valor">0424-120-1908</span>
+                </div>
+                <div class="dato">
+                    <span class="label">💰 Monto:</span>
+                    <span class="valor" id="pagoMonto">-</span>
+                </div>
+                <div class="dato">
+                    <span class="label">🎮 Paquete:</span>
+                    <span class="valor" id="pagoPaquete">-</span>
+                </div>
+            </div>
+
+            <button class="btn-copiar" onclick="copiarDatos()">📋 COPIAR DATOS</button>
+
+            <input type="text" id="inputReferencia" class="input-referencia" placeholder="🔢 Coloca tu referencia aquí">
+
+            <input type="text" id="inputID" class="input-id" placeholder="🆔 Coloca tu ID de jugador aquí" style="display:none;">
+
+            <button class="btn-confirmar" onclick="confirmarRecarga()">✅ CONFIRMAR RECARGA</button>
+
+            <button class="btn-volver" style="margin-top:15px;" onclick="volverMenu()">⬅️ Volver a los juegos</button>
         </div>
 
         <div class="footer">
@@ -380,9 +632,74 @@
 
     <script>
         const WHATSAPP = '584242488569';
+        let pagoActual = { juego: '', paquete: '', precio: '' };
 
-        function pedirWhatsApp(juego, paquete, precio) {
-            const mensaje = `Hola, quiero este paquete:%0A%0A🎮 Juego: ${juego}%0A💎 Paquete: ${paquete}%0A💰 Precio: ${precio} Bs%0A%0A¿Me mandas los datos del pago?`;
+        function mostrarSeccion(juego) {
+            document.getElementById('menuJuegos').style.display = 'none';
+            document.getElementById('pantallaPago').classList.remove('mostrar');
+            document.querySelectorAll('.seccion').forEach(s => s.classList.remove('mostrar'));
+            document.getElementById('seccion-' + juego).classList.add('mostrar');
+        }
+
+        function volverMenu() {
+            document.getElementById('menuJuegos').style.display = 'flex';
+            document.getElementById('pantallaPago').classList.remove('mostrar');
+            document.querySelectorAll('.seccion').forEach(s => s.classList.remove('mostrar'));
+        }
+
+        function abrirPago(juego, paquete, precio) {
+            pagoActual = { juego, paquete, precio };
+            document.getElementById('pagoMonto').textContent = precio + ' Bs';
+            document.getElementById('pagoPaquete').textContent = paquete;
+
+            const inputID = document.getElementById('inputID');
+            if (juego === 'Free Fire' || juego === 'Blood Strike') {
+                inputID.style.display = 'block';
+            } else {
+                inputID.style.display = 'none';
+            }
+
+            document.querySelectorAll('.seccion').forEach(s => s.classList.remove('mostrar'));
+            document.getElementById('menuJuegos').style.display = 'none';
+            document.getElementById('pantallaPago').classList.add('mostrar');
+        }
+
+        function copiarDatos() {
+            const texto = `Banco: Venezuela\nCédula: V-11.692.586\nTeléfono: 0424-120-1908\nMonto: ${pagoActual.precio} Bs`;
+            navigator.clipboard.writeText(texto).then(() => {
+                alert('✅ Datos copiados. Pégalos en tu banco.');
+            }).catch(() => {
+                alert('❌ No se pudo copiar. Copia manualmente.');
+            });
+        }
+
+        function confirmarRecarga() {
+            const referencia = document.getElementById('inputReferencia').value.trim();
+            const inputID = document.getElementById('inputID');
+            const id = inputID.value.trim();
+
+            if (!referencia) {
+                alert('⚠️ Coloca tu referencia primero.');
+                return;
+            }
+
+            if (inputID.style.display !== 'none' && !id) {
+                alert('⚠️ Coloca tu ID de jugador.');
+                return;
+            }
+
+            let mensaje = `🔔 *NUEVA RECARGA* 🔔%0A%0A` +
+                `🎮 Juego: ${pagoActual.juego}%0A` +
+                `💎 Paquete: ${pagoActual.paquete}%0A` +
+                `💰 Monto: ${pagoActual.precio} Bs%0A`;
+
+            if (inputID.style.display !== 'none') {
+                mensaje += `🆔 ID del jugador: ${id}%0A`;
+            }
+
+            mensaje += `🔢 Referencia: ${referencia}%0A%0A` +
+                `✅ Confirmar recarga`;
+
             window.open(`https://wa.me/${WHATSAPP}?text=${mensaje}`, '_blank');
         }
 
@@ -393,4 +710,6 @@
     </script>
 
 </body>
-                        </html>
+</html>
+```
+    
