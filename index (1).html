@@ -1,0 +1,3508 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sam's Cookies - Repostería Artesanal Especializada en Caracas, Los Jardines del Valle. Galletas de Chocolate, Limón y Avena con Canela.">
+    <title>Sam's Cookies | Tienda Oficial & Delivery Express</title>
+    <!-- Google Fonts para estética de alta repostería y marketplace moderno -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <style>
+        /* ==========================================================================
+           1. VARIABLES DE DISEÑO & PALETA DE MARCA (SAM'S COOKIES)
+           ========================================================================== */
+        :root {
+            --brand-cream: #FBF8F1;
+            --brand-cream-dark: #F3EDE0;
+            --brand-gold: #B89348;
+            --brand-gold-light: #D4B46E;
+            --brand-gold-dark: #8E6E2E;
+            --brand-blue-circle: #C2CEDB;
+            --brand-blue-deep: #6C85A3;
+            --brand-choco: #2D1B12;
+            --brand-choco-mid: #4A2E20;
+            --brand-choco-light: #7A5440;
+            --brand-accent-orange: #E86A33;
+            --brand-accent-green: #25D366;
+            --brand-accent-green-dark: #1DA851;
+            --brand-lemon: #EAB308;
+            --brand-oats: #B45309;
+            --bg-main: #F5F5F7;
+            --bg-card: #FFFFFF;
+            --text-primary: #1F1713;
+            --text-secondary: #5C4E46;
+            --text-muted: #8C7E76;
+            --border-light: #E6DFD5;
+            --border-gold: rgba(184, 147, 72, 0.35);
+            --shadow-sm: 0 2px 8px rgba(45, 27, 18, 0.05);
+            --shadow-md: 0 8px 24px rgba(45, 27, 18, 0.08);
+            --shadow-lg: 0 16px 40px rgba(45, 27, 18, 0.14);
+            --shadow-gold: 0 8px 25px rgba(184, 147, 72, 0.25);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --radius-full: 9999px;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            --header-height: 76px;
+            --topbar-height: 36px;
+        }
+
+        /* ==========================================================================
+           2. RESET & ESTILOS BASE
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.55;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            outline: none;
+            border: none;
+        }
+
+        button {
+            cursor: pointer;
+            background: none;
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        img, svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* Scrollbar Personalizado Estilo Boutique */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--brand-cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--brand-gold);
+            border-radius: 5px;
+            border: 2px solid var(--brand-cream);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-choco);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1340px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==========================================================================
+           3. TOP ANNOUNCEMENT BAR (ESTILO MARKETPLACE / YUMMY)
+           ========================================================================== */
+        .top-bar {
+            background: linear-gradient(90deg, var(--brand-choco) 0%, #3E2417 50%, var(--brand-choco) 100%);
+            color: var(--brand-cream);
+            height: var(--topbar-height);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            position: relative;
+            z-index: 1001;
+            border-bottom: 1px solid rgba(184, 147, 72, 0.3);
+            overflow: hidden;
+        }
+
+        .top-bar-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: fadeInTop 0.5s ease;
+        }
+
+        .top-bar-badge {
+            background: var(--brand-gold);
+            color: var(--brand-choco);
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* ==========================================================================
+           4. HEADER PRINCIPAL (ESTILO MERCADO LIBRE / TRAKI + YUMMY)
+           ========================================================================== */
+        .main-header {
+            background-color: var(--brand-cream);
+            border-bottom: 2px solid var(--brand-gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .main-header.scrolled {
+            background-color: rgba(251, 248, 241, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--header-height);
+            gap: 18px;
+        }
+
+        /* Logo Sam's Cookies Recreación Fiel */
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            transition: transform var(--transition-fast);
+        }
+
+        .brand-logo:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-emblem {
+            width: 52px;
+            height: 52px;
+            background: var(--brand-cream);
+            border: 2px solid var(--brand-gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(184, 147, 72, 0.2);
+        }
+
+        .logo-emblem::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border: 1.5px solid var(--brand-gold);
+            border-radius: 14px;
+            transform: rotate(-4deg);
+            pointer-events: none;
+        }
+
+        .logo-circle {
+            width: 36px;
+            height: 36px;
+            background: var(--brand-blue-circle);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .brand-text-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.45rem;
+            color: var(--brand-choco);
+            line-height: 1.05;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--brand-gold-dark);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        /* Ubicación Pill Estilo Yummy */
+        .location-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            padding: 8px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.82rem;
+            color: var(--text-primary);
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .location-pill:hover {
+            border-color: var(--brand-gold);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .location-pill i {
+            color: var(--brand-accent-orange);
+            font-size: 1rem;
+        }
+
+        .location-pill-text {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            line-height: 1.2;
+        }
+
+        .location-label {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .location-value {
+            font-weight: 700;
+            color: var(--brand-choco);
+            white-space: nowrap;
+        }
+
+        /* Barra de Búsqueda Estilo Mercado Libre */
+        .search-wrapper {
+            flex: 1;
+            max-width: 520px;
+            position: relative;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #FFFFFF;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-full);
+            padding: 4px 6px 4px 16px;
+            transition: all var(--transition-fast);
+        }
+
+        .search-box:focus-within {
+            border-color: var(--brand-gold);
+            box-shadow: 0 0 0 4px rgba(184, 147, 72, 0.15);
+        }
+
+        .search-box input {
+            width: 100%;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            background: transparent;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-clear-btn {
+            color: var(--text-muted);
+            padding: 4px 8px;
+            display: none;
+            font-size: 0.85rem;
+        }
+
+        .search-clear-btn.visible {
+            display: block;
+        }
+
+        .search-submit-btn {
+            background: var(--brand-choco);
+            color: var(--brand-cream);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .search-submit-btn:hover {
+            background: var(--brand-gold);
+            color: var(--brand-choco);
+        }
+
+        /* Sugerencias en vivo del buscador */
+        .search-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: #FFFFFF;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+            display: none;
+            z-index: 1050;
+            overflow: hidden;
+        }
+
+        .search-dropdown.active {
+            display: block;
+            animation: slideDown 0.2s ease;
+        }
+
+        .search-suggestion-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--bg-main);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+
+        .search-suggestion-item:hover {
+            background: var(--brand-cream);
+        }
+
+        /* Acciones Derecha Header */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .social-mini-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .social-btn-header {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--brand-choco);
+            transition: all var(--transition-fast);
+        }
+
+        .social-btn-header.ig:hover {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: #FFF;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .social-btn-header.tt:hover {
+            background: #000000;
+            color: #00f2fe;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .social-btn-header.wa:hover {
+            background: var(--brand-accent-green);
+            color: #FFF;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .cart-trigger-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--brand-choco);
+            color: var(--brand-cream);
+            padding: 10px 18px;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+
+        .cart-trigger-btn:hover {
+            background: var(--brand-choco-mid);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cart-badge-count {
+            background: var(--brand-gold);
+            color: var(--brand-choco);
+            font-size: 0.78rem;
+            font-weight: 800;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .cart-badge-count.bump {
+            transform: scale(1.35);
+        }
+
+        /* ==========================================================================
+           5. SUB-NAVEGACIÓN DE CATEGORÍAS (ESTILO TRAKI / MERCADO LIBRE)
+           ========================================================================== */
+        .sub-nav {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border-light);
+            padding: 10px 0;
+        }
+
+        .sub-nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .sub-nav-inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links-list {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-pill {
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-pill:hover, .nav-pill.active {
+            background: var(--brand-cream);
+            color: var(--brand-choco);
+            box-shadow: inset 0 0 0 1.5px var(--brand-gold);
+        }
+
+        .status-store-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #15803D;
+            background: #DCFCE7;
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            white-space: nowrap;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #16A34A;
+            border-radius: 50%;
+            animation: pulseGreen 1.8s infinite;
+        }
+
+        /* ==========================================================================
+           6. HERO SECTION EDITORIAL + BRAND SHOWCASE (ESPLENDOR DE REPOSTERÍA)
+           ========================================================================== */
+        .hero-section {
+            padding: 28px 0 36px;
+            background: radial-gradient(circle at 85% 20%, rgba(194, 206, 219, 0.38) 0%, transparent 45%),
+                        radial-gradient(circle at 10% 80%, rgba(184, 147, 72, 0.16) 0%, transparent 45%),
+                        var(--brand-cream);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #FFFFFF;
+            border: 1px solid var(--brand-gold);
+            color: var(--brand-gold-dark);
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.1rem, 4vw, 3.35rem);
+            font-weight: 700;
+            color: var(--brand-choco);
+            line-height: 1.12;
+            margin-bottom: 16px;
+        }
+
+        .hero-title span {
+            color: var(--brand-gold-dark);
+            font-style: italic;
+            position: relative;
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 580px;
+            margin-bottom: 24px;
+        }
+
+        /* Mensajes Especiales de Repostería Especializada */
+        .bakery-manifesto-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .manifesto-card {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transition: transform var(--transition-fast);
+        }
+
+        .manifesto-card:hover {
+            transform: translateY(-3px);
+            background: #FFFFFF;
+        }
+
+        .manifesto-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--brand-cream-dark);
+            color: var(--brand-gold-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .manifesto-card h4 {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--brand-choco);
+            margin-bottom: 2px;
+        }
+
+        .manifesto-card p {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            line-height: 1.3;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-primary-gold {
+            background: linear-gradient(135deg, var(--brand-choco) 0%, var(--brand-choco-mid) 100%);
+            color: var(--brand-cream);
+            padding: 14px 26px;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-md);
+            border: 1.5px solid var(--brand-gold);
+            transition: all var(--transition-fast);
+        }
+
+        .btn-primary-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold);
+            background: var(--brand-gold);
+            color: var(--brand-choco);
+        }
+
+        .btn-whatsapp-hero {
+            background: var(--brand-accent-green);
+            color: #FFFFFF;
+            padding: 14px 24px;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
+            transition: all var(--transition-fast);
+        }
+
+        .btn-whatsapp-hero:hover {
+            background: var(--brand-accent-green-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Tarjeta Visual de Identidad (Inspirada exactamente en la imagen @_samscookies) */
+        .brand-identity-showcase {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .identity-frame-card {
+            background: var(--brand-cream);
+            width: 100%;
+            max-width: 390px;
+            padding: 28px 24px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            text-align: center;
+            border: 2px solid var(--brand-gold);
+        }
+
+        .identity-frame-card::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1.5px solid var(--brand-gold);
+            transform: rotate(-2.5deg);
+            pointer-events: none;
+            border-radius: 20px;
+        }
+
+        .identity-frame-card::after {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1.5px solid var(--brand-gold);
+            transform: rotate(2deg);
+            pointer-events: none;
+            border-radius: 20px;
+        }
+
+        .showcase-title-script {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #1A1A1A;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .showcase-center-circle {
+            width: 148px;
+            height: 148px;
+            background: var(--brand-blue-circle);
+            border-radius: 50%;
+            margin: 10px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .showcase-bow {
+            font-size: 1.8rem;
+            color: var(--brand-gold);
+            margin-bottom: -6px;
+        }
+
+        .showcase-cookies-pair {
+            font-size: 3.1rem;
+            filter: drop-shadow(0 6px 8px rgba(45, 27, 18, 0.25));
+            animation: floatCookie 3.5s ease-in-out infinite;
+        }
+
+        .showcase-rays-left, .showcase-rays-right {
+            position: absolute;
+            font-weight: 900;
+            color: #1A1A1A;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+
+        .showcase-rays-left {
+            left: -22px;
+            top: 38px;
+            transform: rotate(-25deg);
+        }
+
+        .showcase-rays-right {
+            right: -22px;
+            bottom: 38px;
+            transform: rotate(-25deg);
+        }
+
+        .showcase-socials-box {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--brand-gold);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .showcase-link-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            transition: all var(--transition-fast);
+        }
+
+        .showcase-link-row:hover {
+            transform: scale(1.03);
+            border-color: var(--brand-gold);
+        }
+
+        .showcase-link-row.ig-text {
+            color: #9333EA;
+        }
+
+        .showcase-link-row.wa-text {
+            color: #16A34A;
+        }
+
+        /* ==========================================================================
+           7. BARRA DE FILTROS & CONVERSOR INTERACTIVO (ESTILO MERCADO LIBRE / TRAKI)
+           ========================================================================== */
+        .marketplace-controls {
+            padding: 24px 0 12px;
+        }
+
+        .controls-bar {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            background: var(--bg-main);
+            border: 1px solid transparent;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-btn:hover {
+            background: var(--brand-cream);
+            color: var(--brand-choco);
+        }
+
+        .filter-btn.active {
+            background: var(--brand-choco);
+            color: var(--brand-cream);
+            border-color: var(--brand-gold);
+        }
+
+        .sort-and-view {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sort-select {
+            background: var(--bg-main);
+            border: 1px solid var(--border-light);
+            padding: 8px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           8. CATÁLOGO DE PRODUCTOS (ESTILO MERCADO LIBRE + YUMMY CARDS)
+           ========================================================================== */
+        .catalog-section {
+            padding: 20px 0 48px;
+        }
+
+        .section-header-flex {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            gap: 16px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.85rem;
+            color: var(--brand-choco);
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all var(--transition-smooth);
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--brand-gold);
+        }
+
+        .product-badge-top {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 2;
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .badge-bestseller {
+            background: var(--brand-choco);
+            color: var(--brand-gold-light);
+            border: 1px solid var(--brand-gold);
+        }
+
+        .badge-fresh {
+            background: #FEF08A;
+            color: #854D0E;
+        }
+
+        .badge-artisan {
+            background: #FFEDD5;
+            color: #9A3412;
+        }
+
+        .product-quick-view-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 2;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--brand-choco);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .product-quick-view-btn:hover {
+            background: var(--brand-gold);
+            color: #FFFFFF;
+            transform: scale(1.1);
+        }
+
+        .product-visual {
+            height: 215px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .visual-choco {
+            background: linear-gradient(135deg, #F5EBE0 0%, #E3D5CA 100%);
+        }
+
+        .visual-lemon {
+            background: linear-gradient(135deg, #FEFCE8 0%, #FEF08A 100%);
+        }
+
+        .visual-oats {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FED7AA 100%);
+        }
+
+        .visual-box {
+            background: linear-gradient(135deg, #FBF8F1 0%, #E6DFD5 100%);
+        }
+
+        .cookie-illustration-wrapper {
+            width: 120px;
+            height: 120px;
+            transition: transform var(--transition-smooth);
+        }
+
+        .product-card:hover .cookie-illustration-wrapper {
+            transform: scale(1.08) rotate(4deg);
+        }
+
+        .product-fresh-tag {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(4px);
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--brand-choco);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .product-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--brand-gold-dark);
+            margin-bottom: 4px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--brand-choco);
+            margin-bottom: 6px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .product-rating i {
+            color: #F59E0B;
+        }
+
+        .product-desc {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .product-notes-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .note-chip {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: var(--radius-sm);
+            background: var(--brand-cream);
+            color: var(--brand-choco-mid);
+            border: 1px solid var(--border-light);
+        }
+
+        .product-price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--bg-main);
+            margin-bottom: 14px;
+        }
+
+        .price-main {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--brand-choco);
+        }
+
+        .price-currency {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--brand-gold-dark);
+        }
+
+        .price-unit-note {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .product-actions-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+        }
+
+        .btn-add-cart {
+            background: var(--brand-choco);
+            color: var(--brand-cream);
+            padding: 11px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-add-cart:hover {
+            background: var(--brand-gold);
+            color: var(--brand-choco);
+        }
+
+        .btn-direct-wa-card {
+            background: #DCFCE7;
+            color: #15803D;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-direct-wa-card:hover {
+            background: var(--brand-accent-green);
+            color: #FFFFFF;
+        }
+
+        /* ==========================================================================
+           9. TABLA COMPARATIVA DE LISTA DE PRECIOS OFICIAL (ESTILO TRAKI / CATÁLOGO)
+           ========================================================================== */
+        .pricelist-section {
+            padding: 44px 0;
+            background: #FFFFFF;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .pricelist-card {
+            background: var(--brand-cream);
+            border: 2px solid var(--brand-gold);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .pricelist-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed var(--brand-gold);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .official-price-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #FFFFFF;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .official-price-table th {
+            background: var(--brand-choco);
+            color: var(--brand-cream);
+            text-align: left;
+            padding: 14px 18px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .official-price-table td {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.92rem;
+            vertical-align: middle;
+        }
+
+        .official-price-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .official-price-table tr:hover td {
+            background: rgba(251, 248, 241, 0.7);
+        }
+
+        .table-price-pill {
+            display: inline-block;
+            background: var(--brand-cream);
+            border: 1.5px solid var(--brand-gold);
+            color: var(--brand-choco);
+            font-weight: 800;
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+            font-size: 1rem;
+        }
+
+        /* ==========================================================================
+           10. ARMA TU CAJA PERSONALIZADA (CONFIGURADOR INTERACTIVO TIPO YUMMY)
+           ========================================================================== */
+        .custom-box-section {
+            padding: 48px 0;
+            background: radial-gradient(circle at 20% 30%, rgba(184, 147, 72, 0.12) 0%, transparent 50%), var(--bg-main);
+        }
+
+        .box-builder-wrapper {
+            background: #FFFFFF;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-light);
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .builder-flavor-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: var(--brand-cream);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+        }
+
+        .builder-flavor-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .builder-emoji {
+            font-size: 1.8rem;
+        }
+
+        .qty-stepper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #FFFFFF;
+            padding: 4px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-light);
+        }
+
+        .stepper-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--bg-main);
+            color: var(--brand-choco);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .stepper-btn:hover {
+            background: var(--brand-choco);
+            color: #FFFFFF;
+        }
+
+        .stepper-val {
+            font-weight: 800;
+            min-width: 24px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .builder-summary-panel {
+            background: var(--brand-choco);
+            color: var(--brand-cream);
+            padding: 26px;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--brand-gold);
+        }
+
+        /* ==========================================================================
+           11. SECCIÓN DE MENSAJES ESPECIALES DE ALTA REPOSTERÍA (ESPLENDOR ARTESANAL)
+           ========================================================================== */
+        .craftsmanship-section {
+            padding: 52px 0;
+            background: var(--brand-choco);
+            color: var(--brand-cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .craft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            margin-top: 28px;
+        }
+
+        .craft-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(184, 147, 72, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: all var(--transition-smooth);
+        }
+
+        .craft-card:hover {
+            background: rgba(255, 255, 255, 0.09);
+            transform: translateY(-4px);
+            border-color: var(--brand-gold);
+        }
+
+        .craft-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(184, 147, 72, 0.2);
+            color: var(--brand-gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin-bottom: 16px;
+        }
+
+        .craft-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--brand-gold-light);
+            margin-bottom: 8px;
+        }
+
+        .craft-card p {
+            font-size: 0.88rem;
+            color: rgba(251, 248, 241, 0.82);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           12. MÉTODOS DE PAGO OFICIALES (BINANCE, UBII APP, BDV, PAGO MÓVIL, TRANSF.)
+           ========================================================================== */
+        .payments-section {
+            padding: 48px 0;
+            background: var(--brand-cream);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .payments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .payment-method-card {
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .payment-method-card:hover {
+            border-color: var(--brand-gold);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .payment-logo-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .pay-binance { background: #FEF3C7; color: #D97706; }
+        .pay-ubii { background: #E0E7FF; color: #4338CA; }
+        .pay-bdv { background: #FEE2E2; color: #DC2626; }
+        .pay-pm { background: #DCFCE7; color: #15803D; }
+        .pay-transf { background: #F3E8FF; color: #7E22CE; }
+
+        /* ==========================================================================
+           13. UBICACIÓN SEGURA & ZONA DE COBERTURA (CARACAS - LOS JARDINES DEL VALLE)
+           ========================================================================== */
+        .location-section {
+            padding: 52px 0;
+            background: #FFFFFF;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .location-info-card {
+            background: var(--brand-cream);
+            border: 1.5px solid var(--brand-gold);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .location-detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .location-detail-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: #FFFFFF;
+            color: var(--brand-gold-dark);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .map-container-box {
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 2px solid var(--brand-gold);
+            box-shadow: var(--shadow-md);
+            min-height: 360px;
+            position: relative;
+            background: #E5E3DF;
+        }
+
+        .map-container-box iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            border: 0;
+        }
+
+        .map-privacy-overlay {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            right: 14px;
+            background: rgba(45, 27, 18, 0.92);
+            backdrop-filter: blur(8px);
+            color: var(--brand-cream);
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--brand-gold);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ==========================================================================
+           14. PREGUNTAS FRECUENTES (ACORDEÓN INTERACTIVO)
+           ========================================================================== */
+        .faq-section {
+            padding: 48px 0;
+            background: var(--bg-main);
+            border-top: 1px solid var(--border-light);
+        }
+
+        .faq-list {
+            max-width: 840px;
+            margin: 24px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: var(--brand-choco);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 220px;
+            padding: 0 20px 18px;
+        }
+
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+            color: var(--brand-gold-dark);
+        }
+
+        /* ==========================================================================
+           15. FOOTER COMPLETO CON REDES INTERACTIVAS (@_samscookies)
+           ========================================================================== */
+        .main-footer {
+            background: #1B100B;
+            color: var(--brand-cream);
+            padding: 56px 0 24px;
+            border-top: 3px solid var(--brand-gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: 32px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(251, 248, 241, 0.12);
+        }
+
+        .footer-heading {
+            font-family: 'Playfair Display', serif;
+            color: var(--brand-gold-light);
+            font-size: 1.15rem;
+            margin-bottom: 16px;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(251, 248, 241, 0.78);
+            font-size: 0.88rem;
+            transition: color var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--brand-gold-light);
+        }
+
+        .footer-social-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-social-pill {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all var(--transition-fast);
+        }
+
+        .footer-social-pill:hover {
+            background: rgba(184, 147, 72, 0.2);
+            border-color: var(--brand-gold);
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            padding-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: rgba(251, 248, 241, 0.6);
+        }
+
+        /* ==========================================================================
+           16. DRAWER LATERAL DE CARRITO & CHECKOUT PERSONALIZADO WHATSAPP (ESTILO YUMMY)
+           ========================================================================== */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(27, 16, 11, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-fast);
+        }
+
+        .drawer-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: 450px;
+            background: #FFFFFF;
+            z-index: 2001;
+            transform: translateX(100%);
+            transition: transform var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            background: var(--brand-cream);
+            padding: 18px 22px;
+            border-bottom: 2px solid var(--brand-gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px;
+            background: var(--brand-cream);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+        }
+
+        .checkout-form-box {
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px dashed var(--border-light);
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--brand-choco);
+            margin-bottom: 4px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            background: #FFFFFF;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-control:focus {
+            border-color: var(--brand-gold);
+        }
+
+        .drawer-footer {
+            padding: 18px 22px;
+            background: var(--brand-cream);
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* ==========================================================================
+           17. MODAL DE VISTA RÁPIDA DE PRODUCTO & MODAL DE MENSAJE PROGRAMADO
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(27, 16, 11, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-card {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 560px;
+            border-radius: var(--radius-xl);
+            border: 2px solid var(--brand-gold);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        /* ==========================================================================
+           18. WIDGET FLOTANTE DE WHATSAPP CON MENSAJES PROGRAMADOS (INTERACTIVO)
+           ========================================================================== */
+        .wa-floating-widget {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1500;
+        }
+
+        .wa-chat-popup {
+            position: absolute;
+            bottom: 72px;
+            right: 0;
+            width: 330px;
+            background: #FFFFFF;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1.5px solid var(--brand-gold);
+            overflow: hidden;
+            display: none;
+            transform-origin: bottom right;
+        }
+
+        .wa-chat-popup.open {
+            display: block;
+            animation: popScale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .wa-popup-header {
+            background: #075E54;
+            color: #FFFFFF;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .wa-popup-body {
+            padding: 14px;
+            background: #ECE5DD;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .wa-bubble-bot {
+            background: #FFFFFF;
+            padding: 10px 12px;
+            border-radius: 0 12px 12px 12px;
+            font-size: 0.82rem;
+            color: #1F2937;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+        }
+
+        .wa-preset-btn {
+            background: #DCF8C6;
+            border: 1px solid #25D366;
+            color: #075E54;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all var(--transition-fast);
+        }
+
+        .wa-preset-btn:hover {
+            background: #25D366;
+            color: #FFFFFF;
+        }
+
+        .wa-float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--brand-accent-green);
+            color: #FFFFFF;
+            font-size: 1.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+            transition: transform var(--transition-fast);
+            position: relative;
+        }
+
+        .wa-float-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .wa-online-indicator {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 14px;
+            height: 14px;
+            background: #EF4444;
+            border: 2px solid #FFFFFF;
+            border-radius: 50%;
+            font-size: 0.6rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ==========================================================================
+           19. TOAST NOTIFICATIONS (ALERTAS INTERACTIVAS DE REPOSTERÍA)
+           ========================================================================== */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 2500;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast-item {
+            background: var(--brand-choco);
+            color: var(--brand-cream);
+            border-left: 4px solid var(--brand-gold);
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            animation: slideInLeft 0.3s ease;
+            pointer-events: auto;
+        }
+
+        /* ==========================================================================
+           20. ANIMACIONES & RESPONSIVE DESIGN
+           ========================================================================== */
+        @keyframes floatCookie {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(3deg); }
+        }
+
+        @keyframes pulseGreen {
+            0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes popScale {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-grid, .box-builder-wrapper, .location-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .location-pill {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 12px 0;
+            }
+            .search-wrapper {
+                order: 3;
+                max-width: 100%;
+                width: 100%;
+            }
+            .bakery-manifesto-strip {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .social-mini-group {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         TOP BAR DINÁMICA CON MENSAJES PROGRAMADOS DE REPOSTERÍA
+         ====================================================================== -->
+    <div class="top-bar" id="topAnnouncementBar">
+        <div class="top-bar-content" id="topBarMessage">
+            <span class="top-bar-badge">Horneado Fresco</span>
+            <span>✨ Galletas artesanales recién salidas del horno en Caracas • Los Jardines del Valle</span>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         HEADER PRINCIPAL ESTILO MARKETPLACE & DELIVERY EXPRESS
+         ====================================================================== -->
+    <header class="main-header" id="mainHeader">
+        <div class="container header-inner">
+            <!-- Marca & Emblema Sam's Cookies -->
+            <a href="#inicio" class="brand-logo" aria-label="Sam's Cookies Inicio">
+                <div class="logo-emblem">
+                    <div class="logo-circle">🍪</div>
+                </div>
+                <div class="brand-text-group">
+                    <span class="brand-name">Sam's Cookies</span>
+                    <span class="brand-sub">Repostería Especializada</span>
+                </div>
+            </a>
+
+            <!-- Indicador de Ubicación Estilo Yummy -->
+            <a href="#ubicacion" class="location-pill" title="Ver zona de atención en Caracas">
+                📍
+                <div class="location-pill-text">
+                    <span class="location-label">Zona de Cobertura</span>
+                    <span class="location-value">Caracas • Los Jardines del Valle</span>
+                </div>
+            </a>
+
+            <!-- Buscador Inteligente en Vivo -->
+            <div class="search-wrapper">
+                <div class="search-box">
+                    🔍
+                    <input type="text" id="searchInput" placeholder="Busca sabores: Chocolate, Limón, Avena con Canela..." autocomplete="off">
+                    <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Limpiar búsqueda">
+                        ✖️
+                    </button>
+                    <button type="button" class="search-submit-btn" id="searchSubmitBtn" aria-label="Buscar">
+                        ➡️
+                    </button>
+                </div>
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+
+            <!-- Redes Sociales Interactivas & Carrito -->
+            <div class="header-actions">
+                <div class="social-mini-group">
+                    <a href="https://www.instagram.com/_samscookies/" target="_blank" rel="noopener noreferrer" class="social-btn-header ig" title="Instagram @_samscookies">
+                        📸
+                    </a>
+                    <a href="https://www.tiktok.com/@_samscookies" target="_blank" rel="noopener noreferrer" class="social-btn-header tt" title="TikTok @_samscookies">
+                        🎵
+                    </a>
+                    <a href="https://wa.me/584142168770?text=Hola%20Sam%27s%20Cookies%21%20%F0%9F%91%8B%20Vengo%20desde%20su%20tienda%20web%20y%20me%20encantar%C3%ADa%20hacer%20un%20pedido%20de%20galletas%20artesanales." target="_blank" rel="noopener noreferrer" class="social-btn-header wa" title="WhatsApp Directo 0414 216 87 70">
+                        💬
+                    </a>
+                </div>
+
+                <button type="button" class="cart-trigger-btn" id="openCartBtn" aria-label="Abrir carrito de compras">
+                    🛍️
+                    <span>Mi Pedido</span>
+                    <span class="cart-badge-count" id="headerCartCount">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Sub-Navegación Rápida -->
+        <nav class="sub-nav" aria-label="Categorías y secciones">
+            <div class="container sub-nav-inner">
+                <ul class="nav-links-list">
+                    <li><a href="#catalogo" class="nav-pill active">🍪 Catálogo Oficial</a></li>
+                    <li><a href="#lista-precios" class="nav-pill">🏷️ Lista de Precios</a></li>
+                    <li><a href="#arma-tu-caja" class="nav-pill">📦 Arma tu Pedido Mixto</a></li>
+                    <li><a href="#esplendor-repostero" class="nav-pill">✨ Arte & Repostería</a></li>
+                    <li><a href="#metodos-pago" class="nav-pill">💳 Métodos de Pago</a></li>
+                    <li><a href="#ubicacion" class="nav-pill">📌 Caracas • El Valle</a></li>
+                </ul>
+                <div class="status-store-badge">
+                    <span class="pulse-dot"></span>
+                    <span>Pedidos Activos Hoy</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ======================================================================
+         HERO SECTION CON IDENTIDAD DE MARCA & ESPLENDOR DE REPOSTERÍA
+         ====================================================================== -->
+    <section class="hero-section" id="inicio">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-eyebrow">
+                    ⭐
+                    <span>Alta Repostería Artesanal • Recetas de Autor</span>
+                </div>
+                <h1 class="hero-title">
+                    El arte de hornear felicidad en cada <span>galleta artesanal.</span>
+                </h1>
+                <p class="hero-description">
+                    En <strong>Sam's Cookies</strong> transformamos ingredientes seleccionados en una experiencia sensorial inolvidable: bordes dorados y ligeramente crujientes que resguardan un corazón suave, aromático y recién horneado para ti en Caracas.
+                </p>
+
+                <!-- Mensajes Especiales de Repostería Especializada -->
+                <div class="bakery-manifesto-strip">
+                    <div class="manifesto-card">
+                        <div class="manifesto-icon">🔥</div>
+                        <div>
+                            <h4>Horneado al Punto</h4>
+                            <p>Control térmico preciso para lograr textura tierna por dentro y dorada por fuera.</p>
+                        </div>
+                    </div>
+                    <div class="manifesto-card">
+                        <div class="manifesto-icon">🌾</div>
+                        <div>
+                            <h4>Esencia Pura</h4>
+                            <p>Ralladura natural de limón fresco, cacao intenso y canela aromática seleccionada.</p>
+                        </div>
+                    </div>
+                    <div class="manifesto-card">
+                        <div class="manifesto-icon">💛</div>
+                        <div>
+                            <h4>Sello Artesanal</h4>
+                            <p>Cada lote se elabora con dedicación de taller pastelero, sin procesos industriales.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-cta-group">
+                    <a href="#catalogo" class="btn-primary-gold">
+                        🍪
+                        <span>Explorar Sabores</span>
+                    </a>
+                    <a href="https://wa.me/584142168770?text=%C2%A1Hola%20Sam%27s%20Cookies%21%20%F0%9F%8D%AA%E2%9C%A8%20Quiero%20consultar%20disponibilidad%20para%20encargar%20galletas%20hoy." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-hero">
+                        💬
+                        <span>Pedir por WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tarjeta Identidad Visual Exacta @_samscookies -->
+            <div class="brand-identity-showcase">
+                <div class="identity-frame-card">
+                    <div class="showcase-title-script">Sam's</div>
+                    <div class="showcase-center-circle">
+                        <span class="showcase-rays-left">\\</span>
+                        <span class="showcase-bow">🎀</span>
+                        <div class="showcase-cookies-pair">🍪🍪</div>
+                        <span class="showcase-rays-right">///</span>
+                    </div>
+                    <div class="showcase-title-script">Cookies</div>
+
+                    <div class="showcase-socials-box">
+                        <a href="https://www.instagram.com/_samscookies/" target="_blank" rel="noopener noreferrer" class="showcase-link-row ig-text" title="Ir al Instagram oficial @_samscookies">
+                            📸
+                            <span>@_samscookies</span>
+                        </a>
+                        <a href="https://www.tiktok.com/@_samscookies" target="_blank" rel="noopener noreferrer" class="showcase-link-row" style="color: #111827;" title="Ir al TikTok oficial @_samscookies">
+                            🎵
+                            <span>@_samscookies</span>
+                        </a>
+                        <a href="https://wa.me/584142168770?text=%C2%A1Hola%20Sam%27s%20Cookies%21%20%F0%9F%93%B2%20Vi%20su%20tarjeta%20oficial%20y%20quiero%20hacer%20un%20pedido%20personalizado." target="_blank" rel="noopener noreferrer" class="showcase-link-row wa-text" title="Escribir al WhatsApp 0414 216 87 70">
+                            💬
+                            <span>0414 216 87 70</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTROLES DE FILTRO & ORDENAMIENTO ESTILO MARKETPLACE
+         ====================================================================== -->
+    <section class="marketplace-controls" id="catalogo">
+        <div class="container">
+            <div class="controls-bar">
+                <div class="filter-tabs" role="tablist" aria-label="Filtrar por sabor">
+                    <button type="button" class="filter-btn active" data-filter="all">
+                        🗂️ Todos los Sabores
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="chocolate">
+                        🍫 Chocolate (1.200)
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="limon">
+                        🍋 Limón (1.100)
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="avena">
+                        🌾 Avena con Canela (1.300)
+                    </button>
+                </div>
+
+                <div class="sort-and-view">
+                    <label for="sortSelect" style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);">Ordenar:</label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="featured">Destacados de la Casa</option>
+                        <option value="price-asc">Precio: Menor a Mayor</option>
+                        <option value="price-desc">Precio: Mayor a Menor</option>
+                        <option value="name-asc">Nombre: A - Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         CATÁLOGO DE SABORES INTERACTIVO (CARDS ESTILO YUMMY / MERCADO LIBRE)
+         ====================================================================== -->
+    <section class="catalog-section">
+        <div class="container">
+            <div class="section-header-flex">
+                <div>
+                    <h2 class="section-title">Nuestras Especialidades Horneadas</h2>
+                    <p class="section-subtitle">Selecciona tus sabores favoritos, revisa sus notas de cata o agrégalos directo a tu pedido.</p>
+                </div>
+                <span id="catalogCounter" style="font-size: 0.85rem; font-weight: 700; color: var(--brand-gold-dark);">Mostrando 3 especialidades</span>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Renderizado dinámico mediante JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         LISTA DE PRECIOS OFICIAL (ESTRUCTURA CLARA ESTILO TRAKI / CATÁLOGO)
+         ====================================================================== -->
+    <section class="pricelist-section" id="lista-precios">
+        <div class="container">
+            <div class="pricelist-card">
+                <div class="pricelist-header">
+                    <div>
+                        <span style="font-size: 0.78rem; font-weight: 800; color: var(--brand-gold-dark); text-transform: uppercase; letter-spacing: 1px;">Tarifario Oficial Sam's Cookies</span>
+                        <h2 class="section-title" style="margin-top: 2px;">Lista de Precios & Sabores</h2>
+                    </div>
+                    <a href="https://wa.me/584142168770?text=Hola%20Sam%27s%20Cookies%21%20%F0%9F%93%8B%20Me%20gustar%C3%ADa%20confirmar%20disponibilidad%20de%20la%20lista%20de%20precios%20actual%20%28Lim%C3%B3n%201.100%2C%20Chocolate%201.200%2C%20Avena%20con%20Canela%201.300%29." target="_blank" rel="noopener noreferrer" class="btn-primary-gold">
+                        💬
+                        <span>Consultar Disponibilidad</span>
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="official-price-table">
+                        <thead>
+                            <tr>
+                                <th>Especialidad / Sabor</th>
+                                <th>Perfil Sensorial & Textura</th>
+                                <th>Precio Oficial</th>
+                                <th>Acción Rápida</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="font-size: 1.5rem;">🍫</span>
+                                        <div>
+                                            <strong style="color: var(--brand-choco); display: block;">Galletas de Chocolate</strong>
+                                            <span style="font-size: 0.78rem; color: var(--text-muted);">Clásico Intenso de la Casa</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Masa suave de vainilla dorada cargada con generosas chispas de chocolate fundente.</td>
+                                <td><span class="table-price-pill">1.200</span></td>
+                                <td>
+                                    <button type="button" class="btn-add-cart" style="padding: 8px 14px; font-size: 0.8rem;" onclick="addToCart('chocolate')">
+                                        ➕ Agregar
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="font-size: 1.5rem;">🍋</span>
+                                        <div>
+                                            <strong style="color: var(--brand-choco); display: block;">Galletas de Limón</strong>
+                                            <span style="font-size: 0.78rem; color: var(--text-muted);">Frescura Cítrica Artesanal</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Equilibrio delicado entre dulzor acaramelado y notas cítricas naturales de limón fresco.</td>
+                                <td><span class="table-price-pill">1.100</span></td>
+                                <td>
+                                    <button type="button" class="btn-add-cart" style="padding: 8px 14px; font-size: 0.8rem;" onclick="addToCart('limon')">
+                                        ➕ Agregar
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="font-size: 1.5rem;">🌾</span>
+                                        <div>
+                                            <strong style="color: var(--brand-choco); display: block;">Galletas de Avena con Canela</strong>
+                                            <span style="font-size: 0.78rem; color: var(--text-muted);">Receta Especiada Gourmet</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Hojuelas de avena tostada perfumadas con canela aromática y textura rústica irresistible.</td>
+                                <td><span class="table-price-pill">1.300</span></td>
+                                <td>
+                                    <button type="button" class="btn-add-cart" style="padding: 8px 14px; font-size: 0.8rem;" onclick="addToCart('avena')">
+                                        ➕ Agregar
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         CONFIGURADOR INTERACTIVO DE PEDIDO MIXTO (ESTILO YUMMY BUILDER)
+         ====================================================================== -->
+    <section class="custom-box-section" id="arma-tu-caja">
+        <div class="container">
+            <div class="section-header-flex">
+                <div>
+                    <h2 class="section-title">Arma tu Pedido Mixto a tu Gusto</h2>
+                    <p class="section-subtitle">Combina cantidades exactas de Chocolate, Limón y Avena con Canela y calcula tu total al instante.</p>
+                </div>
+            </div>
+
+            <div class="box-builder-wrapper">
+                <div>
+                    <div class="builder-flavor-row">
+                        <div class="builder-flavor-info">
+                            <span class="builder-emoji">🍫</span>
+                            <div>
+                                <h4 style="color: var(--brand-choco); font-weight: 800;">Sabor Chocolate</h4>
+                                <span style="font-size: 0.82rem; color: var(--brand-gold-dark); font-weight: 700;">Precio unitario: 1.200</span>
+                            </div>
+                        </div>
+                        <div class="qty-stepper">
+                            <button type="button" class="stepper-btn" onclick="updateBuilderQty('chocolate', -1)">-</button>
+                            <span class="stepper-val" id="builder-qty-chocolate">1</span>
+                            <button type="button" class="stepper-btn" onclick="updateBuilderQty('chocolate', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="builder-flavor-row">
+                        <div class="builder-flavor-info">
+                            <span class="builder-emoji">🍋</span>
+                            <div>
+                                <h4 style="color: var(--brand-choco); font-weight: 800;">Sabor Limón</h4>
+                                <span style="font-size: 0.82rem; color: var(--brand-gold-dark); font-weight: 700;">Precio unitario: 1.100</span>
+                            </div>
+                        </div>
+                        <div class="qty-stepper">
+                            <button type="button" class="stepper-btn" onclick="updateBuilderQty('limon', -1)">-</button>
+                            <span class="stepper-val" id="builder-qty-limon">1</span>
+                            <button type="button" class="stepper-btn" onclick="updateBuilderQty('limon', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="builder-flavor-row" style="margin-bottom: 0;">
+                        <div class="builder-flavor-info">
+                            <span class="builder-emoji">🌾</span>
+                            <div>
+                                <h4 style="color: var(--brand-choco); font-weight: 800;">Sabor Avena con Canela</h4>
+                                <span style="font-size: 0.82rem; color: var(--brand-gold-dark); font-weight: 700;">Precio unitario: 1.300</span>
+                            </div>
+                        </div>
+                        <div class="qty-stepper">
+                            <button type="button" class="stepper-btn" onclick="updateBuilderQty('avena', -1)">-</button>
+                            <span class="stepper-val" id="builder-qty-avena">1</span>
+                            <button type="button" class="stepper-btn" onclick="updateBuilderQty('avena', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="builder-summary-panel">
+                    <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--brand-gold-light); font-weight: 800;">Resumen de tu Selección</span>
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.55rem; margin: 6px 0 14px;">Tu Degustación Artesanal</h3>
+
+                    <div id="builderBreakdown" style="font-size: 0.88rem; color: rgba(251, 248, 241, 0.88); margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px;">
+                        <!-- Dinámico -->
+                    </div>
+
+                    <div style="border-top: 1px dashed rgba(184, 147, 72, 0.5); padding-top: 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: baseline;">
+                        <span style="font-weight: 600;">Total Estimado:</span>
+                        <span id="builderTotalAmount" style="font-size: 1.75rem; font-weight: 800; color: var(--brand-gold-light);">3.600</span>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button type="button" class="btn-primary-gold" style="width: 100%; justify-content: center; background: var(--brand-gold); color: var(--brand-choco);" onclick="transferBuilderToCart()">
+                            🛒
+                            <span>Llevar Selección al Carrito</span>
+                        </button>
+                        <a href="https://wa.me/584142168770" target="_blank" rel="noopener noreferrer" id="builderDirectWaLink" onclick="return handleBuilderWaClick(event)" class="btn-whatsapp-hero" style="width: 100%; justify-content: center;">
+                            💬
+                            <span>Pedir esta Combinación por WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         ESPLENDOR DE REPOSTERÍA ESPECIALIZADA (MENSAJES DE AUTOR)
+         ====================================================================== -->
+    <section class="craftsmanship-section" id="esplendor-repostero">
+        <div class="container">
+            <div style="max-width: 720px;">
+                <span style="color: var(--brand-gold-light); font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.2px;">Filosofía de Obrador</span>
+                <h2 class="section-title" style="color: var(--brand-cream); margin-top: 6px;">El Esplendor de la Repostería Especializada</h2>
+                <p style="color: rgba(251, 248, 241, 0.8); margin-top: 8px;">
+                    Detrás de cada galleta de <strong>Sam's Cookies</strong> existe un ritual de precisión pastelera: respeto por los tiempos de reposo, aromas naturales y horneado controlado para garantizar frescura absoluta.
+                </p>
+            </div>
+
+            <div class="craft-grid">
+                <article class="craft-card">
+                    <div class="craft-icon-box">⚖️</div>
+                    <h3>Alquimia de Texturas</h3>
+                    <p>El equilibrio exacto entre harina tamizada, materia grasa cremada y temperatura de horneado crea esa mordida memorable: firme al sostenerla, tierna al paladar.</p>
+                </article>
+
+                <article class="craft-card">
+                    <div class="craft-icon-box">🍋</div>
+                    <h3>Aromáticos Naturales</h3>
+                    <p>Trabajamos con notas cítricas vibrantes en nuestra receta de limón, cacao profundo en la de chocolate y canela cálida en nuestra mezcla de avena artesanal.</p>
+                </article>
+
+                <article class="craft-card">
+                    <div class="craft-icon-box">🎁</div>
+                    <h3>Empaque Protector</h3>
+                    <p>Cada presentación es sellada cuidadosamente tras enfriarse en rejilla para conservar su aroma recién horneado desde nuestro taller hasta tus manos.</p>
+                </article>
+
+                <article class="craft-card">
+                    <div class="craft-icon-box">💬</div>
+                    <h3>Atención Personalizada</h3>
+                    <p>Coordinamos contigo directamente por WhatsApp cada detalle de tu entrega y método de pago para brindarte una experiencia cercana, rápida y confiable.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         MÉTODOS DE PAGO ACEPTADOS (BINANCE, UBII APP, BDV, PAGO MÓVIL, TRANSF.)
+         ====================================================================== -->
+    <section class="payments-section" id="metodos-pago">
+        <div class="container">
+            <div class="section-header-flex">
+                <div>
+                    <h2 class="section-title">Métodos de Pago Disponibles</h2>
+                    <p class="section-subtitle">Facilidades digitales y bancarias para que completes tu pedido sin complicaciones.</p>
+                </div>
+                <span style="font-size: 0.82rem; font-weight: 700; color: var(--brand-choco); background: #FFFFFF; padding: 6px 14px; border-radius: var(--radius-full); border: 1px solid var(--border-gold);">
+                    🛡️ Pagos Verificados al Instante
+                </span>
+            </div>
+
+            <div class="payments-grid">
+                <div class="payment-method-card" onclick="selectPaymentAndToast('Binance Pay / USDT')">
+                    <div class="payment-logo-circle pay-binance">🪙</div>
+                    <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--brand-choco);">Binance</h3>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary);">Transferencia rápida vía Binance Pay o correo sin comisiones.</p>
+                </div>
+
+                <div class="payment-method-card" onclick="selectPaymentAndToast('Ubii App')">
+                    <div class="payment-logo-circle pay-ubii">📱</div>
+                    <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--brand-choco);">Ubii App</h3>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary);">Pagos directos e inmediatos desde tu billetera Ubii App.</p>
+                </div>
+
+                <div class="payment-method-card" onclick="selectPaymentAndToast('Banco de Venezuela (BDV)')">
+                    <div class="payment-logo-circle pay-bdv">🏦</div>
+                    <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--brand-choco);">Banco de Venezuela</h3>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary);">Transferencias directas entre cuentas BDV las 24 horas.</p>
+                </div>
+
+                <div class="payment-method-card" onclick="selectPaymentAndToast('Pago Móvil Interbancario')">
+                    <div class="payment-logo-circle pay-pm">⚡</div>
+                    <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--brand-choco);">Pago Móvil</h3>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary);">Confirmación inmediata desde cualquier banco nacional.</p>
+                </div>
+
+                <div class="payment-method-card" onclick="selectPaymentAndToast('Transferencia Bancaria')">
+                    <div class="payment-logo-circle pay-transf">💸</div>
+                    <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--brand-choco);">Transferencia</h3>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary);">Operaciones bancarias tradicionales con envío de comprobante.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         UBICACIÓN & ZONA DE ENTREGA (CARACAS - LOS JARDINES DEL VALLE, SIN MAPA)
+         ====================================================================== -->
+    <section class="location-section" id="ubicacion">
+        <div class="container">
+            <div class="section-header-flex">
+                <div>
+                    <h2 class="section-title">Ubicación & Zona de Atención</h2>
+                    <p class="section-subtitle">Horneamos con orgullo desde Caracas para toda nuestra comunidad.</p>
+                </div>
+            </div>
+
+            <div class="location-grid">
+                <div class="location-info-card">
+                    <div>
+                        <span style="display: inline-block; background: #FFFFFF; border: 1px solid var(--brand-gold); color: var(--brand-gold-dark); font-size: 0.75rem; font-weight: 800; padding: 4px 12px; border-radius: var(--radius-full); margin-bottom: 14px;">
+                            SEDE DE PRODUCCIÓN ARTESANAL
+                        </span>
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--brand-choco); margin-bottom: 18px;">
+                            Caracas • Los Jardines del Valle
+                        </h3>
+
+                        <div class="location-detail-item">
+                            <div class="location-detail-icon">📍</div>
+                            <div>
+                                <strong style="color: var(--brand-choco); display: block;">Ubicación General</strong>
+                                <span style="font-size: 0.92rem; color: var(--text-secondary);">Caracas, Los Jardines del Valle.</span>
+                            </div>
+                        </div>
+
+                        <div class="location-detail-item">
+                            <div class="location-detail-icon">🤝</div>
+                            <div>
+                                <strong style="color: var(--brand-choco); display: block;">Modalidad de Entrega</strong>
+                                <span style="font-size: 0.92rem; color: var(--text-secondary);">Acordamos el punto de entrega o envío directamente contigo al momento de confirmar tu pedido por WhatsApp.</span>
+                            </div>
+                        </div>
+
+                        <div class="location-detail-item">
+                            <div class="location-detail-icon">💬</div>
+                            <div>
+                                <strong style="color: var(--brand-choco); display: block;">Canales Oficiales</strong>
+                                <span style="font-size: 0.92rem; color: var(--text-secondary);">WhatsApp: 0414 216 87 70 • Instagram y TikTok: @_samscookies</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+                        <a href="https://wa.me/584142168770?text=Hola%20Sam%27s%20Cookies%21%20%F0%9F%93%8D%20Estoy%20en%20Caracas%20y%20me%20gustar%C3%ADa%20coordinar%20una%20entrega%20en%20la%20zona%20de%20Los%20Jardines%20del%20Valle." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-hero" style="flex: 1; justify-content: center;">
+                            💬
+                            <span>Coordinar Entrega por WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Editorial de Cobertura y Privacidad (Reemplaza el mapa) -->
+                <div class="location-info-card" style="background: var(--brand-choco); color: var(--brand-cream); border: 2px solid var(--brand-gold); justify-content: center; gap: 20px;">
+                    <div style="display: flex; align-items: center; gap: 14px;">
+                        <div style="width: 54px; height: 54px; border-radius: 16px; background: rgba(184, 147, 72, 0.2); border: 1px solid var(--brand-gold); color: var(--brand-gold-light); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
+                            🏙️
+                        </div>
+                        <div>
+                            <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--brand-gold-light); font-weight: 800;">Cobertura Local</span>
+                            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.55rem; color: var(--brand-cream);">Caracas, Los Jardines del Valle</h3>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.95rem; color: rgba(251, 248, 241, 0.86); line-height: 1.65;">
+                        Trabajamos bajo pedido fresco desde <strong>Caracas, Los Jardines del Valle</strong>. Para tu comodidad y seguridad, toda la logística de entrega se coordina de forma personalizada a través de nuestro WhatsApp oficial.
+                    </p>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(184, 147, 72, 0.35); padding: 14px; border-radius: 14px;">
+                            <strong style="color: var(--brand-gold-light); display: block; font-size: 0.9rem; margin-bottom: 4px;">1. Elige tus Sabores</strong>
+                            <span style="font-size: 0.8rem; color: rgba(251, 248, 241, 0.75);">Chocolate, Limón o Avena con Canela en tu carrito.</span>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(184, 147, 72, 0.35); padding: 14px; border-radius: 14px;">
+                            <strong style="color: var(--brand-gold-light); display: block; font-size: 0.9rem; margin-bottom: 4px;">2. Acordamos Entrega</strong>
+                            <span style="font-size: 0.8rem; color: rgba(251, 248, 241, 0.75);">Confirmamos pago y punto de encuentro en el chat.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         PREGUNTAS FRECUENTES (FAQ)
+         ====================================================================== -->
+    <section class="faq-section">
+        <div class="container">
+            <div style="text-align: center; max-width: 680px; margin: 0 auto;">
+                <h2 class="section-title">Preguntas Frecuentes</h2>
+                <p class="section-subtitle">Todo lo que necesitas saber antes de hacer tu encargo en Sam's Cookies.</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item open">
+                    <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo realizo mi pedido paso a paso?</span>
+                        🔽
+                    </button>
+                    <div class="faq-answer">
+                        Agrega los sabores que deseas (Chocolate, Limón o Avena con Canela) a tu carrito, selecciona tu método de pago preferido (Binance, Ubii App, Banco de Venezuela, Pago Móvil o Transferencia) y haz clic en <strong>"Enviar Pedido por WhatsApp"</strong>. Se abrirá nuestro chat oficial (0414 216 87 70) con tu orden ya redactada.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Qué sabores tienen disponibles y cuáles son sus precios?</span>
+                        🔽
+                    </button>
+                    <div class="faq-answer">
+                        Contamos con nuestras tres especialidades artesanales: <strong>Galletas de Limón (1.100)</strong>, <strong>Galletas de Chocolate (1.200)</strong> y <strong>Galletas de Avena con Canela (1.300)</strong>. Puedes pedir un solo sabor o combinarlos en un pedido mixto.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Dónde están ubicados y cómo entregan en Caracas?</span>
+                        🔽
+                    </button>
+                    <div class="faq-answer">
+                        Operamos en <strong>Caracas, Los Jardines del Valle</strong>. Una vez que envías tu pedido por WhatsApp, acordamos contigo el punto de entrega o modalidad de envío más cómoda y segura.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Dónde puedo ver fotos y videos de las galletas recién horneadas?</span>
+                        🔽
+                    </button>
+                    <div class="faq-answer">
+                        Puedes seguirnos en Instagram y TikTok como <strong>@_samscookies</strong> haciendo clic en cualquiera de los enlaces interactivos de esta página para ver nuestras tandas frescas del día.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         FOOTER OFICIAL CON REDES Y ACCESOS DIRECTOS
+         ====================================================================== -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+                        <div class="logo-emblem" style="width: 44px; height: 44px;">
+                            <div class="logo-circle" style="width: 30px; height: 30px; font-size: 1rem;">🍪</div>
+                        </div>
+                        <span style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--brand-cream);">Sam's Cookies</span>
+                    </div>
+                    <p style="font-size: 0.88rem; color: rgba(251, 248, 241, 0.75); line-height: 1.6; margin-bottom: 16px;">
+                        Repostería artesanal especializada en galletas recién horneadas. Calidad, aroma y sabor casero desde Caracas, Los Jardines del Valle.
+                    </p>
+                    <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--brand-gold-light); font-weight: 700;">
+                        📍 Caracas • Los Jardines del Valle
+                    </span>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Menú Rápido</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">› Inicio</a></li>
+                        <li><a href="#catalogo">› Catálogo de Sabores</a></li>
+                        <li><a href="#lista-precios">› Lista de Precios</a></li>
+                        <li><a href="#arma-tu-caja">› Arma tu Pedido Mixto</a></li>
+                        <li><a href="#metodos-pago">› Métodos de Pago</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Nuestros Sabores</h4>
+                    <ul class="footer-links">
+                        <li><a href="#catalogo" onclick="filterProducts('chocolate')">🍫 Chocolate — 1.200</a></li>
+                        <li><a href="#catalogo" onclick="filterProducts('limon')">🍋 Limón — 1.100</a></li>
+                        <li><a href="#catalogo" onclick="filterProducts('avena')">🌾 Avena con Canela — 1.300</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Conecta con Nosotros</h4>
+                    <div class="footer-social-cards">
+                        <a href="https://www.instagram.com/_samscookies/" target="_blank" rel="noopener noreferrer" class="footer-social-pill">
+                            📸
+                            <div>
+                                <strong style="display: block; font-size: 0.86rem;">Instagram Oficial</strong>
+                                <span style="font-size: 0.78rem; color: rgba(251,248,241,0.7);">@_samscookies</span>
+                            </div>
+                        </a>
+
+                        <a href="https://www.tiktok.com/@_samscookies" target="_blank" rel="noopener noreferrer" class="footer-social-pill">
+                            🎵
+                            <div>
+                                <strong style="display: block; font-size: 0.86rem;">TikTok Oficial</strong>
+                                <span style="font-size: 0.78rem; color: rgba(251,248,241,0.7);">@_samscookies</span>
+                            </div>
+                        </a>
+
+                        <a href="https://wa.me/584142168770?text=%C2%A1Hola%20Sam%27s%20Cookies%21%20%F0%9F%8D%AA%20Vengo%20desde%20el%20pie%20de%20p%C3%A1gina%20de%20su%20web%20y%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer" class="footer-social-pill" style="text-align: left; color: inherit; width: 100%;">
+                            💬
+                            <div>
+                                <strong style="display: block; font-size: 0.86rem;">WhatsApp Pedidos</strong>
+                                <span style="font-size: 0.78rem; color: rgba(251,248,241,0.7);">0414 216 87 70</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Sam's Cookies (@_samscookies). Todos los derechos reservados.</span>
+                <span>Hecho con pasión pastelera en Caracas, Venezuela 🇻🇪</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         DRAWER LATERAL DE CARRITO & CHECKOUT PERSONALIZADO WHATSAPP
+         ====================================================================== -->
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeCartDrawer()"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+        <div class="drawer-header">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                🛍️
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--brand-choco);">Tu Pedido Sam's Cookies</h3>
+            </div>
+            <button type="button" onclick="closeCartDrawer()" style="width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; color: var(--brand-choco); font-size: 1rem;">
+                ✖️
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <div id="cartItemsContainer">
+                <!-- Items renderizados por JS -->
+            </div>
+
+            <div class="checkout-form-box" id="checkoutFormBox" style="display: none;">
+                <h4 style="font-size: 0.92rem; font-weight: 800; color: var(--brand-choco); margin-bottom: 12px;">
+                    ✨ Personaliza tu Orden para WhatsApp
+                </h4>
+
+                <div class="form-group">
+                    <label for="customerName">Tu Nombre:</label>
+                    <input type="text" id="customerName" class="form-control" placeholder="Ej. Camila / Andrés">
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethodSelect">Método de Pago Preferido:</label>
+                    <select id="paymentMethodSelect" class="form-control">
+                        <option value="Pago Móvil">Pago Móvil</option>
+                        <option value="Binance">Binance</option>
+                        <option value="Ubii App">Ubii App</option>
+                        <option value="Banco de Venezuela">Banco de Venezuela</option>
+                        <option value="Transferencia">Transferencia</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveryNote">Nota o Preferencia de Entrega (Caracas - Los Jardines del Valle):</label>
+                    <textarea id="deliveryNote" class="form-control" rows="2" placeholder="Ej. Coordinar entrega hoy en la tarde en Los Jardines del Valle..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="drawer-footer">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <span style="font-weight: 700; color: var(--text-secondary);">Total a Pagar:</span>
+                <span id="cartTotalDisplay" style="font-size: 1.55rem; font-weight: 800; color: var(--brand-choco);">0</span>
+            </div>
+
+            <a href="https://wa.me/584142168770" target="_blank" rel="noopener noreferrer" id="sendOrderWaBtn" onclick="return handleCheckoutLinkClick(event)" class="btn-whatsapp-hero" style="width: 100%; justify-content: center; border-radius: var(--radius-md); pointer-events: none; opacity: 0.55;">
+                💬
+                <span>Enviar Pedido Personalizado</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- ======================================================================
+         MODAL DE VISTA RÁPIDA DE PRODUCTO
+         ====================================================================== -->
+    <div class="modal-overlay" id="quickViewModal" onclick="closeQuickView(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeQuickView()" style="position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: var(--brand-cream); color: var(--brand-choco); z-index: 5;">
+                ✖️
+            </button>
+            <div id="quickViewContent"></div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         WIDGET FLOTANTE DE WHATSAPP CON MENSAJES PROGRAMADOS
+         ====================================================================== -->
+    <div class="wa-floating-widget">
+        <div class="wa-chat-popup" id="waChatPopup">
+            <div class="wa-popup-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--brand-cream); color: var(--brand-choco); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🍪</div>
+                    <div>
+                        <strong style="display: block; font-size: 0.9rem;">Sam's Cookies</strong>
+                        <span style="font-size: 0.72rem; opacity: 0.9;">En línea • 0414 216 87 70</span>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleWaPopup()" style="color: #FFF; font-size: 1rem;">
+                    ✖️
+                </button>
+            </div>
+            <div class="wa-popup-body">
+                <div class="wa-bubble-bot">
+                    ¡Hola! 👋 Bienvenido a <strong>Sam's Cookies</strong>. Elige un mensaje programado para atenderte al instante:
+                </div>
+
+                <a href="https://wa.me/584142168770?text=%C2%A1Hola%20Sam%27s%20Cookies%21%20%F0%9F%8D%AA%20Quiero%20pedir%20galletas%20de%20Chocolate%20%281.200%29.%20%C2%BFTienen%20disponibilidad%20hoy%3F" target="_blank" rel="noopener noreferrer" class="wa-preset-btn">
+                    <span>🍫 Pedir Galletas de Chocolate</span>
+                    🚀
+                </a>
+
+                <a href="https://wa.me/584142168770?text=%C2%A1Hola%20Sam%27s%20Cookies%21%20%F0%9F%8D%8B%20Quiero%20encargar%20galletas%20de%20Lim%C3%B3n%20%281.100%29.%20%C2%BFC%C3%B3mo%20coordinamos%3F" target="_blank" rel="noopener noreferrer" class="wa-preset-btn">
+                    <span>🍋 Pedir Galletas de Limón</span>
+                    🚀
+                </a>
+
+                <a href="https://wa.me/584142168770?text=%C2%A1Hola%20Sam%27s%20Cookies%21%20%F0%9F%8C%BE%20Me%20provoca%20probar%20las%20de%20Avena%20con%20Canela%20%281.300%29.%20%C2%BFTienen%20disponibles%3F" target="_blank" rel="noopener noreferrer" class="wa-preset-btn">
+                    <span>🌾 Pedir Avena con Canela</span>
+                    🚀
+                </a>
+
+                <a href="https://wa.me/584142168770?text=%C2%A1Hola%20Sam%27s%20Cookies%21%20%F0%9F%92%B3%20Quisiera%20los%20datos%20para%20pagar%20por%20Pago%20M%C3%B3vil%20/%20Binance%20/%20Ubii%20App%20/%20BDV." target="_blank" rel="noopener noreferrer" class="wa-preset-btn">
+                    <span>💳 Solicitar Datos de Pago</span>
+                    🚀
+                </a>
+            </div>
+        </div>
+
+        <button type="button" class="wa-float-btn" onclick="toggleWaPopup()" aria-label="Abrir chat rápido de WhatsApp">
+            💬
+            <span class="wa-online-indicator">1</span>
+        </button>
+    </div>
+
+    <!-- Contenedor de Alertas Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ======================================================================
+         LÓGICA INTERACTIVA COMPLETA (CATÁLOGO, CARRITO, WHATSAPP Y ANIMACIONES)
+         ====================================================================== -->
+    <script>
+        // 1. CONFIGURACIÓN OFICIAL DE LA MARCA
+        const BRAND_CONFIG = {
+            name: "Sam's Cookies",
+            whatsappRaw: "584142168770",
+            whatsappDisplay: "0414 216 87 70",
+            instagramHandle: "@_samscookies",
+            instagramUrl: "https://www.instagram.com/_samscookies/",
+            tiktokHandle: "@_samscookies",
+            tiktokUrl: "https://www.tiktok.com/@_samscookies",
+            locationGeneral: "Caracas, Los Jardines del Valle"
+        };
+
+        // 2. CATÁLOGO OFICIAL DE PRODUCTOS (ORDEN Y PRECIOS EXACTOS)
+        const PRODUCTS_DB = [
+            {
+                id: "chocolate",
+                name: "Galletas de Chocolate",
+                category: "chocolate",
+                price: 1200,
+                badge: "Más Pedida",
+                badgeClass: "badge-bestseller",
+                visualClass: "visual-choco",
+                rating: "5.0",
+                reviewsCount: 48,
+                tagline: "Clásico Intenso de Autor",
+                shortDesc: "Masa artesanal de vainilla dorada con trozos generosos de chocolate que se funden en cada mordida.",
+                fullDesc: "Nuestra receta insignia elaborada con mantequilla cremada, esencia de vainilla y abundante chocolate oscuro semidulce. Horneadas al punto exacto para lograr bordes ligeramente crujientes y un centro suave e irresistible.",
+                notes: ["Chispas de Chocolate", "Centro Suave", "Aroma a Vainilla"],
+                svgIcon: `<span style="font-size: 4.5rem; line-height: 1; display: block; text-align: center;">🍫</span>`
+            },
+            {
+                id: "limon",
+                name: "Galletas de Limón",
+                category: "limon",
+                price: 1100,
+                badge: "Frescura Cítrica",
+                badgeClass: "badge-fresh",
+                visualClass: "visual-lemon",
+                rating: "4.9",
+                reviewsCount: 39,
+                tagline: "Delicadeza Cítrica & Dorada",
+                shortDesc: "Suaves, perfumadas con ralladura natural de limón fresco y un acabado ligeramente glaseado que enamora.",
+                fullDesc: "Preparadas con jugo y ralladura natural de limones frescos seleccionados. Su perfil cítrico equilibrado limpia el paladar y las convierte en la compañía perfecta para la tarde.",
+                notes: ["Limón Natural", "Textura Tierna", "Aroma Cítrico"],
+                svgIcon: `<span style="font-size: 4.5rem; line-height: 1; display: block; text-align: center;">🍋</span>`
+            },
+            {
+                id: "avena",
+                name: "Galletas de Avena con Canela",
+                category: "avena",
+                price: 1300,
+                badge: "Receta Gourmet",
+                badgeClass: "badge-artisan",
+                visualClass: "visual-oats",
+                rating: "5.0",
+                reviewsCount: 44,
+                tagline: "Especiada & Reconfortante",
+                shortDesc: "Hojuelas de avena doradas con un toque cálido de canela molida y textura artesanal rústica.",
+                fullDesc: "Una combinación reconfortante de hojuelas de avena seleccionadas, azúcar morena y canela aromática de primera calidad. Crujientes por fuera, masticables por dentro y con un perfume inconfundible.",
+                notes: ["Avena Tostada", "Canela Aromática", "Toque Acaramelado"],
+                svgIcon: `<span style="font-size: 4.5rem; line-height: 1; display: block; text-align: center;">🌾</span>`
+            }
+        ];
+
+        // 3. ESTADO DE LA APLICACIÓN
+        let cart = JSON.parse(localStorage.getItem("sams_cookies_cart_v1")) || [];
+        let currentFilter = "all";
+        let currentSort = "featured";
+        let searchQuery = "";
+        let builderState = {
+            chocolate: 1,
+            limon: 1,
+            avena: 1
+        };
+
+        // 4. MENSAJES ROTATIVOS EN BARRA SUPERIOR
+        const TOP_MESSAGES = [
+            { badge: "Horneado Fresco", text: "✨ Galletas artesanales recién salidas del horno en Caracas • Los Jardines del Valle" },
+            { badge: "Pagos Flexibles", text: "💳 Aceptamos Binance, Ubii App, Banco de Venezuela, Pago Móvil y Transferencia" },
+            { badge: "Síguenos", text: "📲 Encuéntranos en Instagram y TikTok como @_samscookies • WhatsApp: 0414 216 87 70" },
+            { badge: "Repostería de Autor", text: "🍪 Chocolate (1.200) • Limón (1.100) • Avena con Canela (1.300)" }
+        ];
+        let topMsgIndex = 0;
+
+        setInterval(() => {
+            topMsgIndex = (topMsgIndex + 1) % TOP_MESSAGES.length;
+            const barEl = document.getElementById("topBarMessage");
+            if (barEl) {
+                barEl.style.opacity = "0";
+                setTimeout(() => {
+                    barEl.innerHTML = `<span class="top-bar-badge">${TOP_MESSAGES[topMsgIndex].badge}</span><span>${TOP_MESSAGES[topMsgIndex].text}</span>`;
+                    barEl.style.opacity = "1";
+                }, 220);
+            }
+        }, 4800);
+
+        // 5. FORMATEADOR DE NÚMEROS
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        // 6. RENDERIZADO DEL CATÁLOGO
+        function renderCatalog() {
+            const grid = document.getElementById("productsGrid");
+            const counter = document.getElementById("catalogCounter");
+
+            let filtered = PRODUCTS_DB.filter(item => {
+                const matchesCategory = currentFilter === "all" || item.category === currentFilter;
+                const q = searchQuery.toLowerCase().trim();
+                const matchesSearch = !q ||
+                    item.name.toLowerCase().includes(q) ||
+                    item.shortDesc.toLowerCase().includes(q) ||
+                    item.notes.some(n => n.toLowerCase().includes(q));
+                return matchesCategory && matchesSearch;
+            });
+
+            if (currentSort === "price-asc") {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentSort === "price-desc") {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (currentSort === "name-asc") {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            counter.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'especialidad' : 'especialidades'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; background: #FFF; padding: 40px; border-radius: 20px; text-align: center; border: 1px solid var(--border-light);">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">🍪🔍</div>
+                        <h3 style="color: var(--brand-choco); margin-bottom: 6px;">No encontramos ese sabor</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">Prueba buscando Chocolate, Limón o Avena con Canela.</p>
+                        <button type="button" class="btn-primary-gold" onclick="resetFilters()">Ver Todos los Sabores</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => `
+                <article class="product-card">
+                    <span class="product-badge-top ${product.badgeClass}">${product.badge}</span>
+                    <button type="button" class="product-quick-view-btn" onclick="openQuickView('${product.id}')" title="Vista Rápida y Notas de Cata">
+                        👀
+                    </button>
+
+                    <div class="product-visual ${product.visualClass}" onclick="openQuickView('${product.id}')" style="cursor: pointer;">
+                        <div class="cookie-illustration-wrapper">
+                            ${product.svgIcon}
+                        </div>
+                        <span class="product-fresh-tag">
+                            ✨ Recién Horneada
+                        </span>
+                    </div>
+
+                    <div class="product-body">
+                        <span class="product-category-label">${product.tagline}</span>
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-rating">
+                            ⭐
+                            <strong>${product.rating}</strong>
+                            <span>(${product.reviewsCount} amantes del dulce)</span>
+                        </div>
+                        <p class="product-desc">${product.shortDesc}</p>
+
+                        <div class="product-notes-tags">
+                            ${product.notes.map(note => `<span class="note-chip">${note}</span>`).join("")}
+                        </div>
+
+                        <div class="product-price-row">
+                            <div>
+                                <span class="price-main">${formatNumber(product.price)}</span>
+                                <span class="price-currency">Bs. / Ref.</span>
+                            </div>
+                            <span class="price-unit-note">Precio Oficial</span>
+                        </div>
+
+                        <div class="product-actions-row">
+                            <button type="button" class="btn-add-cart" onclick="addToCart('${product.id}')">
+                                🛍️
+                                <span>Agregar al Pedido</span>
+                            </button>
+                            <a href="${buildWhatsAppUrl(`¡Hola Sam's Cookies! 🍪\nMe encantaría encargar:\n• 1x *${product.name}* (Precio: ${formatNumber(product.price)})\n📍 Zona: Caracas, Los Jardines del Valle.\n\n¿Tienen disponibilidad para coordinar?`)}" target="_blank" rel="noopener noreferrer" class="btn-direct-wa-card" title="Pedir ${product.name} directo por WhatsApp">
+                                💬
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        // 7. FILTROS Y BÚSQUEDA EN VIVO
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentFilter = btn.dataset.filter;
+                renderCatalog();
+            });
+        });
+
+        function filterProducts(category) {
+            currentFilter = category;
+            document.querySelectorAll(".filter-btn").forEach(b => {
+                b.classList.toggle("active", b.dataset.filter === category);
+            });
+            renderCatalog();
+        }
+
+        document.getElementById("sortSelect").addEventListener("change", (e) => {
+            currentSort = e.target.value;
+            renderCatalog();
+        });
+
+        const searchInput = document.getElementById("searchInput");
+        const searchClearBtn = document.getElementById("searchClearBtn");
+        const searchDropdown = document.getElementById("searchDropdown");
+
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            searchClearBtn.classList.toggle("visible", searchQuery.length > 0);
+            renderCatalog();
+            updateSearchSuggestions(searchQuery);
+        });
+
+        searchClearBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            searchQuery = "";
+            searchClearBtn.classList.remove("visible");
+            searchDropdown.classList.remove("active");
+            renderCatalog();
+        });
+
+        function updateSearchSuggestions(query) {
+            const q = query.toLowerCase().trim();
+            if (!q) {
+                searchDropdown.classList.remove("active");
+                return;
+            }
+            const matches = PRODUCTS_DB.filter(p => p.name.toLowerCase().includes(q) || p.tagline.toLowerCase().includes(q));
+            if (matches.length === 0) {
+                searchDropdown.classList.remove("active");
+                return;
+            }
+            searchDropdown.innerHTML = matches.map(m => `
+                <div class="search-suggestion-item" onclick="selectSuggestion('${m.id}')">
+                    <div>
+                        <strong style="color: var(--brand-choco); font-size: 0.88rem;">${m.name}</strong>
+                        <span style="display: block; font-size: 0.74rem; color: var(--text-muted);">${m.tagline}</span>
+                    </div>
+                    <span style="font-weight: 800; color: var(--brand-gold-dark);">${formatNumber(m.price)}</span>
+                </div>
+            `).join("");
+            searchDropdown.classList.add("active");
+        }
+
+        function selectSuggestion(productId) {
+            searchDropdown.classList.remove("active");
+            openQuickView(productId);
+        }
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".search-wrapper")) {
+                searchDropdown.classList.remove("active");
+            }
+        });
+
+        function resetFilters() {
+            currentFilter = "all";
+            searchQuery = "";
+            searchInput.value = "";
+            searchClearBtn.classList.remove("visible");
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+            renderCatalog();
+        }
+
+        // 8. GESTIÓN DEL CARRITO DE COMPRAS
+        function saveCart() {
+            localStorage.setItem("sams_cookies_cart_v1", JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(productId, quantity = 1) {
+            const product = PRODUCTS_DB.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += quantity;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    qty: quantity
+                });
+            }
+
+            saveCart();
+            bumpCartBadge();
+            showToast(`🍪 ¡${product.name} agregada a tu pedido!`);
+        }
+
+        function updateCartItemQty(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+        }
+
+        function bumpCartBadge() {
+            const badge = document.getElementById("headerCartCount");
+            badge.classList.remove("bump");
+            void badge.offsetWidth;
+            badge.classList.add("bump");
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+            const totalAmount = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            document.getElementById("headerCartCount").textContent = totalQty;
+            document.getElementById("cartTotalDisplay").textContent = formatNumber(totalAmount);
+
+            const container = document.getElementById("cartItemsContainer");
+            const checkoutBox = document.getElementById("checkoutFormBox");
+            const sendBtn = document.getElementById("sendOrderWaBtn");
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px 16px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">🛍️🍪</div>
+                        <h4 style="color: var(--brand-choco); margin-bottom: 6px;">Tu bolsa de galletas está vacía</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 18px;">
+                            Agrega nuestras especialidades de Chocolate, Limón o Avena con Canela para armar tu pedido.
+                        </p>
+                        <button type="button" class="btn-primary-gold" onclick="closeCartDrawer()">Explorar Catálogo</button>
+                    </div>
+                `;
+                checkoutBox.style.display = "none";
+                sendBtn.style.pointerEvents = "none";
+                sendBtn.style.opacity = "0.55";
+                sendBtn.href = "https://wa.me/584142168770";
+                return;
+            }
+
+            checkoutBox.style.display = "block";
+            sendBtn.style.pointerEvents = "auto";
+            sendBtn.style.opacity = "1";
+            syncCheckoutWhatsAppHref();
+
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item-row">
+                    <div>
+                        <strong style="color: var(--brand-choco); display: block; font-size: 0.92rem;">${item.name}</strong>
+                        <span style="font-size: 0.8rem; color: var(--brand-gold-dark); font-weight: 700;">
+                            ${formatNumber(item.price)} c/u • Subtotal: ${formatNumber(item.price * item.qty)}
+                        </span>
+                    </div>
+                    <div class="qty-stepper">
+                        <button type="button" class="stepper-btn" onclick="updateCartItemQty('${item.id}', -1)">-</button>
+                        <span class="stepper-val">${item.qty}</span>
+                        <button type="button" class="stepper-btn" onclick="updateCartItemQty('${item.id}', 1)">+</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function openCartDrawer() {
+            document.getElementById("drawerBackdrop").classList.add("open");
+            document.getElementById("cartDrawer").classList.add("open");
+        }
+
+        function closeCartDrawer() {
+            document.getElementById("drawerBackdrop").classList.remove("open");
+            document.getElementById("cartDrawer").classList.remove("open");
+        }
+
+        document.getElementById("openCartBtn").addEventListener("click", openCartDrawer);
+
+        // 9. CONFIGURADOR DE PEDIDO MIXTO
+        function updateBuilderQty(flavorId, delta) {
+            builderState[flavorId] = Math.max(0, builderState[flavorId] + delta);
+            document.getElementById(`builder-qty-${flavorId}`).textContent = builderState[flavorId];
+            renderBuilderSummary();
+        }
+
+        function renderBuilderSummary() {
+            const breakdownEl = document.getElementById("builderBreakdown");
+            const totalEl = document.getElementById("builderTotalAmount");
+
+            let lines = [];
+            let total = 0;
+
+            PRODUCTS_DB.forEach(p => {
+                const q = builderState[p.id] || 0;
+                if (q > 0) {
+                    const sub = q * p.price;
+                    total += sub;
+                    lines.push(`<div style="display: flex; justify-content: space-between;"><span>• ${q}x ${p.name}</span><strong>${formatNumber(sub)}</strong></div>`);
+                }
+            });
+
+            if (lines.length === 0) {
+                breakdownEl.innerHTML = `<span style="opacity: 0.75;">Selecciona al menos 1 galleta para calcular tu pedido mixto.</span>`;
+            } else {
+                breakdownEl.innerHTML = lines.join("");
+            }
+
+            totalEl.textContent = formatNumber(total);
+            syncBuilderWhatsAppHref();
+        }
+
+        function transferBuilderToCart() {
+            let addedAny = false;
+            PRODUCTS_DB.forEach(p => {
+                const q = builderState[p.id] || 0;
+                if (q > 0) {
+                    addToCart(p.id, q);
+                    addedAny = true;
+                }
+            });
+            if (addedAny) {
+                openCartDrawer();
+            } else {
+                showToast("⚠️ Selecciona al menos una cantidad en el configurador.");
+            }
+        }
+
+        function syncBuilderWhatsAppHref() {
+            const link = document.getElementById("builderDirectWaLink");
+            if (!link) return;
+            let lines = [];
+            let total = 0;
+            PRODUCTS_DB.forEach(p => {
+                const q = builderState[p.id] || 0;
+                if (q > 0) {
+                    const sub = q * p.price;
+                    total += sub;
+                    lines.push(`• ${q}x ${p.name} (${formatNumber(sub)})`);
+                }
+            });
+            if (lines.length === 0) {
+                link.href = "https://wa.me/584142168770";
+                return;
+            }
+            const msg = `¡Hola Sam's Cookies! 🍪✨\nArmé esta combinación en su tienda web:\n\n${lines.join("\n")}\n\n💰 *Total estimado:* ${formatNumber(total)}\n📍 *Zona:* Caracas, Los Jardines del Valle\n\n¿Me confirman disponibilidad y datos de pago?`;
+            link.href = buildWhatsAppUrl(msg);
+        }
+
+        function handleBuilderWaClick(event) {
+            const totalItems = Object.values(builderState).reduce((a, b) => a + b, 0);
+            if (totalItems === 0) {
+                event.preventDefault();
+                showToast("⚠️ Elige al menos un sabor antes de enviar.");
+                return false;
+            }
+            syncBuilderWhatsAppHref();
+            return true;
+        }
+
+        // 10. CHECKOUT PERSONALIZADO HACIA WHATSAPP (0414 216 87 70)
+        function buildWhatsAppUrl(message) {
+            const encoded = encodeURIComponent(message);
+            return `https://wa.me/${BRAND_CONFIG.whatsappRaw}?text=${encoded}`;
+        }
+
+        function openCustomWhatsApp(message) {
+            const url = buildWhatsAppUrl(message);
+            const link = document.createElement("a");
+            link.href = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        }
+
+        function orderSingleProductWhatsApp(productId) {
+            const p = PRODUCTS_DB.find(item => item.id === productId);
+            if (!p) return;
+            const msg = `¡Hola Sam's Cookies! 🍪\nMe encantaría encargar:\n• 1x *${p.name}* (Precio: ${formatNumber(p.price)})\n📍 Zona: Caracas, Los Jardines del Valle.\n\n¿Tienen disponibilidad para coordinar?`;
+            openCustomWhatsApp(msg);
+        }
+
+        function buildCheckoutMessage() {
+            const customerName = (document.getElementById("customerName")?.value || "").trim() || "Cliente Web";
+            const paymentMethod = document.getElementById("paymentMethodSelect")?.value || "Pago Móvil";
+            const note = (document.getElementById("deliveryNote")?.value || "").trim();
+
+            let total = 0;
+            const itemsText = cart.map(item => {
+                const sub = item.price * item.qty;
+                total += sub;
+                return `• ${item.qty}x *${item.name}* — ${formatNumber(sub)}`;
+            }).join("\n");
+
+            let fullMessage = `¡Hola *Sam's Cookies*! 🍪✨\nQuiero realizar el siguiente pedido desde su tienda oficial:\n\n`;
+            fullMessage += `👤 *Nombre:* ${customerName}\n`;
+            fullMessage += `🛍️ *Detalle del Pedido:*\n${itemsText}\n\n`;
+            fullMessage += `💰 *Total a Pagar:* ${formatNumber(total)}\n`;
+            fullMessage += `💳 *Método de Pago:* ${paymentMethod}\n`;
+            fullMessage += `📍 *Ubicación Referencial:* Caracas, Los Jardines del Valle\n`;
+            if (note) {
+                fullMessage += `📝 *Nota adicional:* ${note}\n`;
+            }
+            fullMessage += `\nQuedo atento(a) para confirmar y coordinar la entrega. ¡Gracias!`;
+            return fullMessage;
+        }
+
+        function syncCheckoutWhatsAppHref() {
+            const sendBtn = document.getElementById("sendOrderWaBtn");
+            if (!sendBtn || cart.length === 0) return;
+            sendBtn.href = buildWhatsAppUrl(buildCheckoutMessage());
+        }
+
+        function handleCheckoutLinkClick(event) {
+            if (cart.length === 0) {
+                event.preventDefault();
+                return false;
+            }
+            syncCheckoutWhatsAppHref();
+            return true;
+        }
+
+        // 11. MODAL DE VISTA RÁPIDA
+        function openQuickView(productId) {
+            const p = PRODUCTS_DB.find(item => item.id === productId);
+            if (!p) return;
+
+            const content = document.getElementById("quickViewContent");
+            content.innerHTML = `
+                <div class="${p.visualClass}" style="padding: 32px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+                    <div style="width: 140px; height: 140px; margin-bottom: 10px;">${p.svgIcon}</div>
+                    <span class="product-badge-top ${p.badgeClass}" style="position: static; margin-bottom: 8px;">${p.badge}</span>
+                </div>
+                <div style="padding: 26px;">
+                    <span style="font-size: 0.75rem; font-weight: 800; color: var(--brand-gold-dark); text-transform: uppercase;">${p.tagline}</span>
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--brand-choco); margin: 4px 0 10px;">${p.name}</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">${p.fullDesc}</p>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
+                        ${p.notes.map(n => `<span class="note-chip">✨ ${n}</span>`).join("")}
+                    </div>
+
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border-light);">
+                        <div>
+                            <span style="font-size: 0.78rem; color: var(--text-muted); display: block;">Precio Oficial</span>
+                            <strong style="font-size: 1.75rem; color: var(--brand-choco);">${formatNumber(p.price)}</strong>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button type="button" class="btn-primary-gold" onclick="addToCart('${p.id}'); closeQuickView();">
+                                🛍️ Agregar
+                            </button>
+                            <a href="${buildWhatsAppUrl(`¡Hola Sam's Cookies! 🍪\nMe encantaría encargar:\n• 1x *${p.name}* (Precio: ${formatNumber(p.price)})\n📍 Zona: Caracas, Los Jardines del Valle.\n\n¿Tienen disponibilidad para coordinar?`)}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-hero">
+                                💬 Pedir
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById("quickViewModal").classList.add("open");
+        }
+
+        function closeQuickView(event) {
+            if (!event || event.target === document.getElementById("quickViewModal")) {
+                document.getElementById("quickViewModal").classList.remove("open");
+            }
+        }
+
+        // 12. INTERACCIONES EXTRA (MÉTODOS DE PAGO, FAQ, WIDGET WA, TOASTS)
+        function selectPaymentAndToast(methodName) {
+            const select = document.getElementById("paymentMethodSelect");
+            if (select) {
+                for (let opt of select.options) {
+                    if (methodName.includes(opt.value)) {
+                        select.value = opt.value;
+                        break;
+                    }
+                }
+            }
+            showToast(`💳 Método seleccionado: ${methodName}`);
+        }
+
+        function toggleFaq(btn) {
+            const item = btn.closest(".faq-item");
+            item.classList.toggle("open");
+        }
+
+        function toggleWaPopup() {
+            document.getElementById("waChatPopup").classList.toggle("open");
+        }
+
+        function showToast(message) {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            toast.className = "toast-item";
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateX(-20px)";
+                toast.style.transition = "all 0.3s ease";
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Efecto Sticky Header
+        window.addEventListener("scroll", () => {
+            const header = document.getElementById("mainHeader");
+            header.classList.toggle("scrolled", window.scrollY > 30);
+        });
+
+        // Inicialización al cargar
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCatalog();
+            updateCartUI();
+            renderBuilderSummary();
+            ["customerName", "paymentMethodSelect", "deliveryNote"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener("input", syncCheckoutWhatsAppHref);
+                    el.addEventListener("change", syncCheckoutWhatsAppHref);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+sams-cookies-store.html
+Mostrando sams-cookies-store.html.
